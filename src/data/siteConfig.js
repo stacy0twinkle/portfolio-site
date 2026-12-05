@@ -10,6 +10,7 @@ const photo = (id, alt, credit) => ({
 });
 
 export const siteConfig = {
+  siteUrl: 'https://voroninastudio.com',
   brandName: 'Anastasiia Voronina',
   roleLabel: 'Hospitality Web Design',
   email: 'hello@voroninastudio.com',
@@ -20,7 +21,7 @@ export const siteConfig = {
     {
       title: 'Vespera — Dining & Wine Bar',
       shortName: 'Vespera',
-      url: 'https://vespera-nyc.onrender.com',
+      url: 'https://vespera.voroninastudio.com',
       description:
         'Editorial dark-mode website with smooth scroll storytelling, filterable menu, and instant mobile performance.',
       ownerBenefit:
