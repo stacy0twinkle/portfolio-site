@@ -16,12 +16,6 @@ export const siteConfig = {
   instagramUrl: 'https://instagram.com/',
   githubUser: 'stacy0twinkle',
 
-  hero: photo(
-    '1554118811-1e0d58224f24',
-    'Sunlit café interior with wooden tables and hanging lamps',
-    'Unsplash'
-  ),
-
   demos: [
     {
       title: 'Vespera — Dining & Wine Bar',

@@ -27,6 +27,70 @@
     targets.forEach((el) => io.observe(el));
   }
 
+
+  // Hero art: pointer parallax + scroll-reactive animation speed.
+  const art = document.querySelector('[data-art]');
+  if (art && !reduce) {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    let rate = 1, targetRate = 1;
+    let lastY = window.scrollY;
+    let inView = true;
+    let raf = 0;
+    let anims = [];
+    const collect = () => { anims = art.getAnimations({ subtree: true }); };
+
+    const loop = () => {
+      raf = 0;
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      art.style.setProperty('--px', cx.toFixed(4));
+      art.style.setProperty('--py', cy.toFixed(4));
+
+      targetRate += (1 - targetRate) * 0.05;          // scroll boost decays
+      rate += (targetRate - rate) * 0.12;             // smooth the change
+      for (const a of anims) a.playbackRate = rate;
+
+      const settled = Math.abs(tx - cx) < 0.001 && Math.abs(ty - cy) < 0.001 && Math.abs(rate - 1) < 0.005;
+      if (!settled && inView) raf = requestAnimationFrame(loop);
+    };
+    const kick = () => { if (!raf && inView) raf = requestAnimationFrame(loop); };
+
+    if (finePointer) {
+      art.addEventListener('pointermove', (e) => {
+        const r = art.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        kick();
+      }, { passive: true });
+      art.addEventListener('pointerenter', () => art.classList.add('is-hovered'));
+      art.addEventListener('pointerleave', () => {
+        art.classList.remove('is-hovered');
+        tx = 0; ty = 0; kick();
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const v = Math.abs(y - lastY);
+      lastY = y;
+      targetRate = Math.min(3.5, Math.max(targetRate, 1 + v / 18));
+      if (!finePointer) {
+        // Touch: let scroll position gently tilt the light instead of the cursor.
+        ty = Math.max(-1, Math.min(1, y / 400));
+      }
+      kick();
+    }, { passive: true });
+
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      art.classList.toggle('is-paused', !inView);
+      if (inView) { collect(); kick(); }
+    }).observe(art);
+
+    collect();
+  }
+
   // Header hairline after a little scroll (rAF-throttled, passive).
   const header = document.querySelector('.site-header');
   let ticking = false;
