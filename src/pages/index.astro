@@ -50,6 +50,8 @@ const plans = [
   },
 ];
 
+const ogImage = new URL('/og-image.jpg', Astro.site).href;
+const canonical = new URL('/', Astro.site).href;
 const mailto = `mailto:${c.email}?subject=${encodeURIComponent('New website inquiry')}`;
 ---
 <!doctype html>
@@ -62,7 +64,16 @@ const mailto = `mailto:${c.email}?subject=${encodeURIComponent('New website inqu
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={c.demos[0].image.src} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={c.brandName} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Golden abstract light study with the initials A and V — Anastasiia Voronina, Hospitality Web Design" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#FAF8F5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script src="/js-flag.js" is:inline></script>
