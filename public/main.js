@@ -106,19 +106,57 @@
   onScroll();
 
 
-  // Email button: Gmail compose on desktop, native mail app (mailto:) on mobile.
+  // Email button: Gmail web compose on desktop; on phones, a sheet to choose Gmail or the Mail app.
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  const isAndroid = /Android/i.test(ua);
   const isMobile =
-    /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent) ||
-    (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) ||
+    isIOS || isAndroid || /Mobile|Opera Mini|IEMobile/i.test(ua) ||
     window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const sheet = document.querySelector('[data-mail-sheet]');
+
   if (isMobile) {
     document.querySelectorAll('[data-mail-link]').forEach((a) => {
       const mailto = a.getAttribute('data-mailto');
       if (!mailto) return;
+      const webGmail = a.getAttribute('href');
+      const gmailApp = isIOS
+        ? a.getAttribute('data-gmail-ios')
+        : isAndroid
+          ? a.getAttribute('data-gmail-android')
+          : webGmail;
+      // Without the sheet (old browsers), fall back to the native mailto: link.
       a.setAttribute('href', mailto);
       a.removeAttribute('target');
       a.removeAttribute('rel');
+      if (!sheet || typeof sheet.showModal !== 'function') return;
+
+      const gmailBtn = sheet.querySelector('[data-mail-gmail]');
+      const nativeBtn = sheet.querySelector('[data-mail-native]');
+      if (gmailBtn) gmailBtn.setAttribute('href', gmailApp || webGmail);
+      if (nativeBtn) nativeBtn.setAttribute('href', mailto);
+
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        sheet.showModal();
+      });
+
+      // iOS: if the Gmail app isn't installed, the scheme does nothing — open web Gmail instead.
+      if (isIOS && gmailBtn) {
+        gmailBtn.addEventListener('click', () => {
+          const t = setTimeout(() => {
+            if (document.visibilityState === 'visible') window.location.href = webGmail;
+          }, 1200);
+          document.addEventListener('visibilitychange', () => clearTimeout(t), { once: true });
+        });
+      }
     });
+
+    if (sheet) {
+      sheet.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => sheet.close()));
+      // Tap on the backdrop closes the sheet.
+      sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+    }
   }
 
   // Copy email to clipboard.
