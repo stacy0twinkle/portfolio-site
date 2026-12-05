@@ -26,27 +26,46 @@ const reasons = [
 
 const plans = [
   {
-    name: 'Essential Editorial',
+    name: 'Essential',
     price: '$750',
     popular: false,
+    desc: 'Fast, mobile-first website to turn local searches into guests.',
+    lead: null,
     features: [
-      'Custom single-page design tailored to your brand',
-      'Mobile-first menu',
-      'Google Maps & hours integration',
-      'Custom domain connection',
-      'Delivered in 5 days',
+      'Custom design tailored to your brand',
+      'Interactive, easy-to-read mobile menu',
+      'Google Maps integration, hours & one-tap call',
+      'Custom domain setup & SSL included',
+      'Delivered in 5 days ($0 monthly platform fees)',
     ],
+    cta: 'Start with Essential',
   },
   {
-    name: 'Signature + Live Menu',
+    name: 'Order & Booking',
     price: '$1,150',
     popular: true,
+    desc: 'Collect pre-orders and table requests directly—customers pay on pickup with zero platform commissions.',
+    lead: 'Everything in Essential, plus:',
     features: [
-      'Everything in Essential',
-      'Live Google Sheets menu & sold-out sync (or pre-order inquiry flow)',
-      'Local SEO & Google Business link setup',
-      '2 rounds of revisions',
+      'Pre-order or table booking form (pay at pickup, no online payment)',
+      'Automatic Google Sheets sync & instant email alerts',
+      'Photo gallery & seasonal specials section',
+      'Basic local SEO setup',
     ],
+    cta: 'Start with Booking',
+  },
+  {
+    name: 'Commerce & Multi',
+    price: '$1,650',
+    popular: false,
+    desc: 'Accept online payments for pre-ordered cakes, gift cards, or coffee beans right from your site.',
+    lead: 'Everything in Order & Booking, plus:',
+    features: [
+      'Direct online card & Apple Pay payments via Stripe Payment Links',
+      'Bilingual website support (up to 2 languages)',
+      'Priority setup & extended custom sections',
+    ],
+    cta: 'Start with Commerce',
   },
 ];
 
@@ -239,11 +258,15 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                   {p.price}
                   <span class="plan__note">One-time payment</span>
                 </p>
-                <ul class="plan__features">
-                  {p.features.map((f) => <li>{f}</li>)}
-                </ul>
+                <p class="plan__desc">{p.desc}</p>
+                <div class="plan__body">
+                  {p.lead && <p class="plan__lead">{p.lead}</p>}
+                  <ul class="plan__features">
+                    {p.features.map((f) => <li>{f}</li>)}
+                  </ul>
+                </div>
                 <a class={`btn ${p.popular ? 'btn--primary' : 'btn--ghost'}`} href="#contact">
-                  Start with {p.name.split(' ')[0]}
+                  {p.cta}
                 </a>
               </article>
             ))}
