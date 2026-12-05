@@ -52,7 +52,8 @@ const plans = [
 
 const ogImage = new URL('/og-image.jpg', Astro.site).href;
 const canonical = new URL('/', Astro.site).href;
-const mailto = `mailto:${c.email}?subject=${encodeURIComponent('New website inquiry')}`;
+const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${c.email}`;
+const mailto = `mailto:${c.email}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -304,7 +305,16 @@ const mailto = `mailto:${c.email}?subject=${encodeURIComponent('New website inqu
           <h2 id="contact-title" class="contact__title">Ready to upgrade your online presence?</h2>
           <p class="contact__email">{c.email}</p>
           <div class="btn-row btn-row--center">
-            <a class="btn btn--primary" href={mailto}>Send an Email</a>
+            <a
+              class="btn btn--primary"
+              href={gmailCompose}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-mail-link
+              data-mailto={mailto}
+            >
+              Send an Email
+            </a>
             <button class="btn btn--ghost" type="button" data-copy={c.email}>
               <span data-copy-label>Copy Email</span>
             </button>

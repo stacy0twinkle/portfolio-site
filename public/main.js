@@ -105,6 +105,22 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+
+  // Email button: Gmail compose on desktop, native mail app (mailto:) on mobile.
+  const isMobile =
+    /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) ||
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (isMobile) {
+    document.querySelectorAll('[data-mail-link]').forEach((a) => {
+      const mailto = a.getAttribute('data-mailto');
+      if (!mailto) return;
+      a.setAttribute('href', mailto);
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+    });
+  }
+
   // Copy email to clipboard.
   const toast = document.querySelector('[data-toast]');
   const status = document.querySelector('[data-copy-status]');
