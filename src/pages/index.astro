@@ -123,8 +123,14 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero__grid">
+      <section class="hero" aria-labelledby="hero-title" data-hero>
+        <div class="hero__bg" aria-hidden="true" data-matrix>
+          <div class="matrix__grid"></div>
+          <canvas class="matrix__canvas" data-matrix-canvas></canvas>
+          <div class="matrix__glow" data-matrix-glow></div>
+          <div class="matrix__vignette"></div>
+        </div>
+        <div class="container hero__inner" data-hero-content>
           <div class="hero__copy" data-reveal-stagger>
             <p class="eyebrow">Web design for cafés, bakeries &amp; restaurants</p>
             <h1 id="hero-title" class="hero__title">
@@ -139,70 +145,6 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
               <a class="btn btn--ghost" href="#contact">Get in Touch</a>
             </div>
           </div>
-          <div class="hero__art" data-art aria-hidden="true">
-            <div class="art__base"></div>
-
-            <div class="art__layer" data-depth="10">
-              <div class="art__silk art__silk--a"></div>
-            </div>
-            <div class="art__layer" data-depth="18">
-              <div class="art__silk art__silk--b"></div>
-            </div>
-            <div class="art__layer" data-depth="26">
-              <div class="art__pool art__pool--gold"></div>
-            </div>
-            <div class="art__layer" data-depth="34">
-              <div class="art__pool art__pool--milk"></div>
-            </div>
-            <div class="art__layer" data-depth="-22">
-              <div class="art__pool art__pool--bronze"></div>
-            </div>
-
-            <div class="art__layer" data-depth="6">
-              <svg class="art__grid" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-                <g class="grid__lines">
-                  <path d="M50 0V500M100 0V500M150 0V500M200 0V500M250 0V500M300 0V500M350 0V500" />
-                  <path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M0 300H400M0 350H400M0 400H400M0 450H400" />
-                </g>
-                <g class="grid__major">
-                  <path d="M0 250H400M200 0V500" />
-                  <circle cx="200" cy="250" r="118" />
-                  <circle cx="200" cy="250" r="64" class="grid__dash" />
-                </g>
-                <g class="grid__marks">
-                  <path d="M92 150h16M100 142v16M292 350h16M300 342v16M42 450h16M50 442v16M342 50h16M350 42v16" />
-                  <rect x="196" y="246" width="8" height="8" />
-                </g>
-              </svg>
-            </div>
-
-            <div class="art__layer" data-depth="-14">
-              <div class="art__glass art__glass--a"></div>
-            </div>
-            <div class="art__layer" data-depth="22">
-              <div class="art__glass art__glass--b"></div>
-            </div>
-
-            <div class="art__layer" data-depth="40">
-              <span class="art__glyph art__glyph--a">A</span>
-            </div>
-            <div class="art__layer" data-depth="-30">
-              <span class="art__glyph art__glyph--v">V</span>
-            </div>
-
-            <div class="art__glare"></div>
-
-            <svg class="art__grain" width="100%" height="100%">
-              <filter id="art-grain">
-                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
-                <feColorMatrix type="saturate" values="0" />
-              </filter>
-              <rect width="100%" height="100%" filter="url(#art-grain)" />
-            </svg>
-
-            <p class="art__caption art__caption--tl">Fig. 01 — Light study</p>
-            <p class="art__caption art__caption--br">A/V · 2026</p>
-          </div>
         </div>
       </section>
 
@@ -216,7 +158,8 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
 
           <div class="work-list">
             {c.demos.map((d, i) => (
-              <article class={`work-card ${i % 2 ? 'work-card--flip' : ''}`} data-reveal>
+              <article class="work-item" data-reveal>
+                <div class={`work-card ${i % 2 ? 'work-card--flip' : ''}`}>
                 <div class="work-card__media">
                   <img
                     src={d.image.src}
@@ -250,6 +193,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                     Open Live Site <span aria-hidden="true">↗</span>
                   </a>
                 </div>
+                </div>
               </article>
             ))}
           </div>
@@ -259,7 +203,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
       <!-- Why static -->
       <section class="section section--tint" id="why" aria-labelledby="why-title">
         <div class="container split">
-          <div class="split__aside">
+          <div class="split__aside" data-reveal>
             <p class="eyebrow"><span class="index">02 —</span> The approach</p>
             <h2 id="why-title" class="section__title">Why Static Over Website Builders</h2>
           </div>
