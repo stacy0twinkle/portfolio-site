@@ -1,0 +1,271 @@
+---
+import '../styles/global.css';
+import { siteConfig as c } from '../data/siteConfig.js';
+
+const title = `${c.brandName} — ${c.roleLabel}`;
+const description =
+  'Bespoke websites for cafés, bakeries and restaurants. One-time flat fee, no monthly subscriptions, launched in 5 days.';
+
+const reasons = [
+  {
+    n: '01',
+    title: 'No Monthly Fees',
+    text: 'Own your website outright with a single payment instead of paying $30–$50/month forever.',
+  },
+  {
+    n: '02',
+    title: 'Update Menu From Your Phone',
+    text: 'Change daily specials or mark items sold out in Google Sheets with zero technical skills.',
+  },
+  {
+    n: '03',
+    title: 'Instant Mobile Speed',
+    text: 'Lightweight code built for hungry guests checking menus and hours on cellular data.',
+  },
+];
+
+const plans = [
+  {
+    name: 'Essential Editorial',
+    price: '$350',
+    popular: false,
+    features: [
+      'Custom single-page design tailored to your brand',
+      'Mobile-first menu',
+      'Google Maps & hours integration',
+      'Custom domain connection',
+      'Delivered in 5 days',
+    ],
+  },
+  {
+    name: 'Signature + Live Menu',
+    price: '$550',
+    popular: true,
+    features: [
+      'Everything in Essential',
+      'Live Google Sheets menu & sold-out sync (or pre-order inquiry flow)',
+      'Local SEO & Google Business link setup',
+      '2 rounds of revisions',
+    ],
+  },
+];
+
+const mailto = `mailto:${c.email}?subject=${encodeURIComponent('New website inquiry')}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={c.hero.src} />
+    <meta name="theme-color" content="#FAF8F5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/js-flag.js" is:inline></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="container header__inner">
+        <a class="logo" href="#top" aria-label={`${c.brandName}, back to top`}>
+          {c.brandName.toUpperCase().split(' ').map((w) => <span class="logo__word">{w}</span>)}
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy" data-reveal-stagger>
+            <p class="eyebrow">Web design for cafés, bakeries &amp; restaurants</p>
+            <h1 id="hero-title" class="hero__title">
+              Bespoke websites for independent hospitality — <em>launched in 5&nbsp;days.</em>
+            </h1>
+            <p class="hero__lead">
+              One-time flat fee. Zero monthly platform subscriptions. Fast, mobile-first menus
+              built to turn local searches into guests.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#work">View Live Demos</a>
+              <a class="btn btn--ghost" href="#contact">Get in Touch</a>
+            </div>
+          </div>
+          <figure class="hero__media">
+            <img
+              src={c.hero.src}
+              srcset={c.hero.srcset}
+              sizes="(max-width: 860px) 100vw, 45vw"
+              alt={c.hero.alt}
+              width="1200"
+              height="1500"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Selected Work -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section__head" data-reveal>
+            <p class="eyebrow"><span class="index">01 —</span> Selected Work</p>
+            <h2 id="work-title" class="section__title">Two live demos, built for real service.</h2>
+          </div>
+
+          <div class="work-list">
+            {c.demos.map((d, i) => (
+              <article class={`work-card ${i % 2 ? 'work-card--flip' : ''}`} data-reveal>
+                <div class="work-card__media">
+                  <img
+                    src={d.image.src}
+                    srcset={d.image.srcset}
+                    sizes="(max-width: 860px) 100vw, 55vw"
+                    alt={d.image.alt}
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="work-card__body">
+                  <p class="work-card__num">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 class="work-card__title">{d.title}</h3>
+                  <ul class="tags" aria-label="Features">
+                    {d.tags.map((t) => <li class="tag">{t}</li>)}
+                  </ul>
+                  <p class="work-card__desc">{d.description}</p>
+                  <p class="work-card__benefit">
+                    <span class="label">For the owner</span>
+                    {d.ownerBenefit}
+                  </p>
+                  <a
+                    class="btn btn--primary"
+                    href={d.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open the ${d.shortName} live site in a new tab`}
+                  >
+                    Open Live Site <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Why static -->
+      <section class="section section--tint" id="why" aria-labelledby="why-title">
+        <div class="container split">
+          <div class="split__aside">
+            <p class="eyebrow"><span class="index">02 —</span> The approach</p>
+            <h2 id="why-title" class="section__title">Why Static Over Website Builders</h2>
+          </div>
+          <ol class="reasons" data-reveal-stagger>
+            {reasons.map((r) => (
+              <li class="reason">
+                <p class="reason__num">{r.n} /</p>
+                <div>
+                  <h3 class="reason__title">{r.title}</h3>
+                  <p class="reason__text">{r.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section" id="pricing" aria-labelledby="pricing-title">
+        <div class="container">
+          <div class="section__head" data-reveal>
+            <p class="eyebrow"><span class="index">03 —</span> Pricing</p>
+            <h2 id="pricing-title" class="section__title">Simple Flat-Rate Pricing</h2>
+          </div>
+
+          <div class="plans" data-reveal-stagger>
+            {plans.map((p) => (
+              <article class={`plan ${p.popular ? 'plan--popular' : ''}`}>
+                {p.popular && <p class="plan__badge">Most Popular</p>}
+                <h3 class="plan__name">{p.name}</h3>
+                <p class="plan__price">
+                  {p.price}
+                  <span class="plan__note">One-time payment</span>
+                </p>
+                <ul class="plan__features">
+                  {p.features.map((f) => <li>{f}</li>)}
+                </ul>
+                <a class={`btn ${p.popular ? 'btn--primary' : 'btn--ghost'}`} href="#contact">
+                  Start with {p.name.split(' ')[0]}
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <p class="how" data-reveal>
+            <span class="label">How it works:</span>
+            <span>1. 15-min intro call</span>
+            <span aria-hidden="true">→</span>
+            <span>2. Working preview in 3 days</span>
+            <span aria-hidden="true">→</span>
+            <span>3. Launch on your domain on day 5.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container contact__inner" data-reveal-stagger>
+          <p class="eyebrow"><span class="index">04 —</span> Contact</p>
+          <h2 id="contact-title" class="contact__title">Ready to upgrade your online presence?</h2>
+          <p class="contact__email">{c.email}</p>
+          <div class="btn-row btn-row--center">
+            <a class="btn btn--primary" href={mailto}>Send an Email</a>
+            <button class="btn btn--ghost" type="button" data-copy={c.email}>
+              <span data-copy-label>Copy Email</span>
+            </button>
+            <a class="btn btn--link" href={c.instagramUrl} target="_blank" rel="noopener noreferrer">
+              Instagram <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p>© 2026 {c.brandName}</p>
+        <p>
+          Photography from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast" role="presentation" aria-hidden="true" data-toast>Copied!</div>
+
+    <script src="/main.js" defer is:inline></script>
+  </body>
+</html>
