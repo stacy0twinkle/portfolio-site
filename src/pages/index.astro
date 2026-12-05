@@ -27,7 +27,7 @@ const reasons = [
 const plans = [
   {
     name: 'Essential Editorial',
-    price: '$350',
+    price: '$750',
     popular: false,
     features: [
       'Custom single-page design tailored to your brand',
@@ -39,7 +39,7 @@ const plans = [
   },
   {
     name: 'Signature + Live Menu',
-    price: '$550',
+    price: '$1,150',
     popular: true,
     features: [
       'Everything in Essential',
@@ -235,6 +235,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                 {p.popular && <p class="plan__badge">Most Popular</p>}
                 <h3 class="plan__name">{p.name}</h3>
                 <p class="plan__price">
+                  <span class="plan__from">From</span>
                   {p.price}
                   <span class="plan__note">One-time payment</span>
                 </p>
