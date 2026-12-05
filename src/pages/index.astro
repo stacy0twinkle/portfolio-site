@@ -52,9 +52,22 @@ const plans = [
 
 const ogImage = new URL('/og-image.jpg', Astro.site).href;
 const canonical = new URL('/', Astro.site).href;
-const mailSubject = encodeURIComponent('Website concept');
-const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${c.email}&su=${mailSubject}`;
-const mailto = `mailto:${c.email}?subject=${mailSubject}`;
+// Strict encoding (also escapes ' ( ) etc.) so every mail client reads the template the same way.
+const enc = (v) => encodeURIComponent(v).replace(/[!'()*]/g, (ch) => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
+const mailSubject = enc('Website concept');
+const mailBody = enc(
+  [
+    'Hi Anastasiia,',
+    '',
+    "I'd like to discuss a website for my business.",
+    '',
+    '- Business name: ',
+    '- Instagram or current website: ',
+    '- What I need (new site / redesign): ',
+  ].join('\n')
+);
+const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${c.email}&su=${mailSubject}&body=${mailBody}`;
+const mailto = `mailto:${c.email}?subject=${mailSubject}&body=${mailBody}`;
 ---
 <!doctype html>
 <html lang="en">
