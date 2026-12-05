@@ -27,8 +27,8 @@ export const siteConfig = {
         'Guests see the room, the menu and the reservation link within seconds — the site does the selling before they ever call.',
       tags: ['Astro Static', 'Mobile-First', 'Editorial Scroll'],
       image: photo(
-        '1517248135467-4c7edcad34c4',
-        'Warmly lit restaurant dining room with set tables',
+        '1572116469696-31de0f17cc34',
+        'Moody wine bar with Edison bulbs glowing over shelves of bottles',
         'Unsplash'
       ),
     },
