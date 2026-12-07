@@ -232,9 +232,9 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                   />
                 </div>
                 <div class="work-card__body">
-                  <p class="work-card__num">
-                    {String(i + 1).padStart(2, '0')}
-                    {plans[i] && <span class="work-card__plan">· {plans[i].name} plan</span>}
+                  <p class="eyebrow work-card__num">
+                    <span class="index">{String(i + 1).padStart(2, '0')} —</span>
+                    {plans[i] ? `${plans[i].name} plan` : 'Demo'}
                   </p>
                   <h3 class="work-card__title">{d.title}</h3>
                   <ul class="tags" aria-label="Features">
@@ -322,11 +322,6 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
             ))}
           </div>
 
-          <p class="plans__note" data-reveal>
-            Need extra inner pages, a custom CMS dashboard, an extra language, or a one-off menu update?
-            Additional pages start at $200 — flat-rate add-ons available upon request.
-          </p>
-
           <aside class="care" aria-labelledby="care-title" data-reveal>
             <h3 id="care-title" class="care__title">Optional Monthly Care — <span class="care__price">$89/month</span></h3>
             <ul class="care__list">
@@ -335,6 +330,10 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
               <li>Hosting, SSL, and form delivery monitoring included</li>
               <li>Excludes new pages or custom features; cancel anytime</li>
             </ul>
+            <p class="care__addons">
+              <span class="label">Add-ons</span>
+              <span>Extra pages from $200, custom CMS dashboard, extra language or one-off menu updates, all flat-rate on request.</span>
+            </p>
           </aside>
 
           <p class="how" data-reveal>
