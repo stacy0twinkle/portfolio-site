@@ -475,6 +475,10 @@ main > .section--tint {
   font-size: 1.1rem;
   color: var(--accent-ink);
 }
+.work-card__plan {
+  margin-left: 0.35em;
+  font-style: italic;
+}
 .work-card__title {
   font-size: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
   margin-top: 0.35rem;

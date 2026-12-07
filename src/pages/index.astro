@@ -228,7 +228,10 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                   />
                 </div>
                 <div class="work-card__body">
-                  <p class="work-card__num">{String(i + 1).padStart(2, '0')}</p>
+                  <p class="work-card__num">
+                    {String(i + 1).padStart(2, '0')}
+                    {plans[i] && <span class="work-card__plan">· {plans[i].name} plan</span>}
+                  </p>
                   <h3 class="work-card__title">{d.title}</h3>
                   <ul class="tags" aria-label="Features">
                     {d.tags.map((t) => <li class="tag">{t}</li>)}
@@ -271,7 +274,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
           <ol class="reasons" data-reveal-stagger>
             {reasons.map((r) => (
               <li class="reason">
-                <p class="reason__num">{r.n} /</p>
+                <p class="reason__num">{r.n}</p>
                 <div>
                   <h3 class="reason__title">{r.title}</h3>
                   <p class="reason__text">{r.text}</p>
