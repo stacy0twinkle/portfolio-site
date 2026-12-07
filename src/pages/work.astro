@@ -7,28 +7,34 @@ const title = `Work — ${c.studioName}`;
 const description =
   'Three live demo websites for hospitality, each built for a distinct concept: an evening wine bar, an artisan bakery, and a specialty coffee roastery.';
 
-// Mood directions. Each media block is a placeholder: swap the swatches for an <img> hero screenshot when ready.
+// Mood directions. Each card shows a small first-screen preview of an abstract café concept.
+// Photos: Unsplash (free licence), credited in the footer.
+const photo = (id, w, h) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=70`;
 const directions = [
   {
-    key: 'warm',
-    name: 'Warm Minimalist',
-    sub: 'Light editorial',
-    suits: 'Bright cafés, bakeries, and brunch spots where daylight and pastries do the talking.',
-    swatches: ['Linen', 'Oat', 'Caramel'],
-  },
-  {
-    key: 'green',
-    name: 'Deep Botanical Green',
-    sub: 'Calm and natural',
-    suits: 'Plant-filled cafés, matcha bars, and natural wine spots with a slower, greener pace.',
-    swatches: ['Forest', 'Sage', 'Cream'],
-  },
-  {
     key: 'espresso',
+    cafe: 'Velor',
     name: 'Rich Espresso',
     sub: 'Moody and intimate',
     suits: 'Roasteries, evening wine and cocktail bars, and chocolatiers that glow after dark.',
-    swatches: ['Espresso', 'Walnut', 'Brass'],
+    img: { src: '/work/velor-bun.webp', w: 800, h: 739 },
+  },
+  {
+    key: 'green',
+    cafe: 'Sylva',
+    name: 'Deep Botanical Green',
+    sub: 'Calm and natural',
+    suits: 'Plant-filled cafés, matcha bars, and natural wine spots with a slower, greener pace.',
+    img: { src: '/work/sylva-coffee.webp', w: 479, h: 680 },
+  },
+  {
+    key: 'warm',
+    cafe: 'Sola',
+    name: 'Warm Minimalist',
+    sub: 'Light editorial',
+    suits: 'Bright cafés, bakeries, and brunch spots where daylight and pastries do the talking.',
+    img: { id: '1514228742587-6b1558fcca3d', w: 560, h: 640 },
   },
 ];
 ---
@@ -105,9 +111,23 @@ const directions = [
       <ul class="styles" data-reveal-stagger>
         {directions.map((s) => (
           <li class="style-card">
-            <div class={`style-card__media style-card__media--${s.key}`} aria-hidden="true">
-              <span class="style-card__swatches">
-                {s.swatches.map(() => <span class="style-card__swatch"></span>)}
+            <div class={`style-card__media style-card__media--${s.key}`}>
+              <div class="concept" aria-hidden="true">
+                <p class="concept__title">{s.cafe}</p>
+                <img
+                  class="concept__photo"
+                  src={s.img.src ?? photo(s.img.id, s.img.w, s.img.h)}
+                  alt=""
+                  width={s.img.w}
+                  height={s.img.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="style-card__swatches" aria-hidden="true">
+                <span class="style-card__swatch"></span>
+                <span class="style-card__swatch"></span>
+                <span class="style-card__swatch"></span>
               </span>
             </div>
             <p class="label">{s.sub}</p>

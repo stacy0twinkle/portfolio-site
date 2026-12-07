@@ -64,22 +64,6 @@ export const addons = [
       'Up to 2 hours of menu, price, photo, and schedule updates per month, with a 24–48 business hour turnaround. Hosting, SSL, and form delivery monitoring included. Excludes new pages or custom features; cancel anytime.',
     price: '$89/month',
   },
-  {
-    name: 'One-Off Updates',
-    detail: 'Without a Care Plan: a single menu, price, or photo update whenever you need it.',
-    price: 'Flat rate, quoted on request',
-  },
-  {
-    name: 'Custom CMS Dashboard or Extra Language',
-    detail: 'A simple editing dashboard for your team, or a third language beyond the bilingual Flagship setup.',
-    price: 'Flat rate, quoted on request',
-  },
-  {
-    name: 'AI Phone Receptionist & Workflow Automation',
-    detail:
-      'Via our automation partner: 24/7 AI phone call handling, bookings, and custom workflow automation.',
-    price: 'From $1,200 setup + monthly retainer',
-  },
 ];
 
 export const faqs = [

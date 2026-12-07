@@ -1,8 +1,8 @@
 :root {
   /* Milky cream ground, charcoal type, dark bordeaux for the italic, buttons and small marks. */
-  --bg: #f3eadb;
-  --bg-tint: #eadfcc;
-  --surface: #faf5ec;
+  --bg: #efe3cf;
+  --bg-tint: #e5d7bf;
+  --surface: #f7efe1;
   --ink: #1f1d1c;
   --ink-soft: rgba(31, 29, 28, 0.72);
   --accent: #6e1a2b;
@@ -226,7 +226,7 @@ a {
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: rgba(243, 234, 219, 0.82);
+  background: rgba(239, 227, 207, 0.82);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid transparent;
@@ -234,7 +234,7 @@ a {
 }
 .site-header.is-scrolled {
   border-bottom: var(--line);
-  background: rgba(243, 234, 219, 0.92);
+  background: rgba(239, 227, 207, 0.92);
 }
 .header__inner {
   height: 100%;
@@ -348,8 +348,8 @@ html.js .hero.is-ready .hero__bg {
 /* Paper vignette under the copy keeps the headline crisp over the matrix. */
 .matrix__vignette {
   background:
-    radial-gradient(70% 75% at 22% 50%, rgba(243, 234, 219, 0.94) 0%, rgba(243, 234, 219, 0.78) 45%, rgba(243, 234, 219, 0) 80%),
-    linear-gradient(to bottom, rgba(243, 234, 219, 0) 70%, var(--bg) 100%);
+    radial-gradient(70% 75% at 22% 50%, rgba(239, 227, 207, 0.94) 0%, rgba(239, 227, 207, 0.78) 45%, rgba(239, 227, 207, 0) 80%),
+    linear-gradient(to bottom, rgba(239, 227, 207, 0) 70%, var(--bg) 100%);
 }
 .hero__inner {
   position: relative;
@@ -358,7 +358,7 @@ html.js .hero.is-ready .hero__bg {
 }
 .hero__copy {
   min-width: 0;
-  max-width: 50rem;
+  max-width: 68rem;
 }
 .hero__title {
   font-size: clamp(2.5rem, 1.4rem + 5vw, 6rem);
@@ -845,7 +845,7 @@ main > .section.contact {
 .style-card {
   min-width: 0;
 }
-/* Placeholder for a hero screenshot: a mood field with three palette swatches. */
+/* A small first-screen preview of an abstract café concept for each direction. */
 .style-card__media {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -853,34 +853,97 @@ main > .section.contact {
   border: var(--line);
   border-radius: 6px;
   overflow: hidden;
+  container-type: inline-size;
+  transition: box-shadow 0.5s var(--ease);
 }
-.style-card__media img {
-  width: 100%;
-  height: 100%;
+.concept {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--c-ink);
+  background: var(--c-bg);
+}
+.concept__title {
+  position: absolute;
+  z-index: 1;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 25cqi;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.concept__photo {
+  position: relative;
+  z-index: 2;
   object-fit: cover;
+  transition: transform 0.8s var(--ease);
 }
-.style-card__media--warm {
-  --s1: #faf8f5;
-  --s2: #e6dccd;
-  --s3: #b07d56;
-  background: linear-gradient(160deg, #fbf9f6 0%, #efe7db 100%);
-}
-.style-card__media--green {
-  --s1: #1f3a2e;
-  --s2: #7d977a;
-  --s3: #ede6d8;
-  background: linear-gradient(160deg, #2b4a3b 0%, #1a3127 100%);
-}
+/* Velor: a big name across the top, the round bun in front of it, on chocolate brown. */
 .style-card__media--espresso {
-  --s1: #2a1d17;
-  --s2: #6b4a3a;
-  --s3: #c9a27a;
-  background: linear-gradient(160deg, #3a2820 0%, #1f1511 100%);
+  --c-bg: #3b2218;
+  --c-ink: #f1e6d3;
 }
+.style-card__media--espresso .concept__title,
+.style-card__media--green .concept__title {
+  top: 7cqi;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.style-card__media--espresso .concept__title {
+  font-family: 'Bodoni Moda', var(--serif);
+  font-weight: 500;
+  font-size: 23cqi;
+  letter-spacing: 0.01em;
+  transform: scaleX(1.16);
+}
+.style-card__media--espresso .concept__photo,
+.style-card__media--green .concept__photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+}
+.style-card__media--espresso .concept__photo {
+  top: 11cqi;
+  width: 62cqi;
+  height: auto;
+}
+/* Sylva: the name in an old copperplate script, the coffee glass standing in front of it, on deep green. */
+.style-card__media--green {
+  --c-bg: #15301f;
+  --c-ink: #ece4d2;
+}
+.style-card__media--green .concept__title {
+  top: 50%;
+  font-family: 'Monsieur La Doulaise', var(--serif);
+  font-weight: 400;
+  font-size: 56cqi;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  transform: translate(-14cqi, -50%) scaleY(1.4);
+}
+.style-card__media--green .concept__photo {
+  top: 15cqi;
+  width: auto;
+  height: 57cqi;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.45));
+}
+/* Palette swatches over each preview. */
+.style-card__media--espresso { --s1: #2a1d17; --s2: #6b4a3a; --s3: #c9a27a; }
+.style-card__media--green { --s1: #1f3a2e; --s2: #7d977a; --s3: #ede6d8; }
+.style-card__media--warm { --s1: #faf8f5; --s2: #e6dccd; --s3: #b07d56; }
 .style-card__swatches {
   position: absolute;
   left: 1.25rem;
   bottom: 1.25rem;
+  z-index: 4;
   display: flex;
   gap: 0.5rem;
 }
@@ -894,6 +957,32 @@ main > .section.contact {
 .style-card__swatch:nth-child(1) { background: var(--s1); }
 .style-card__swatch:nth-child(2) { background: var(--s2); }
 .style-card__swatch:nth-child(3) { background: var(--s3); }
+/* Sola: light and quiet, the name on the left and a white mug on the right. */
+.style-card__media--warm {
+  --c-bg: #f3ede3;
+  --c-ink: #2b2622;
+}
+.style-card__media--warm .concept {
+  place-items: center end;
+}
+.style-card__media--warm .concept__photo {
+  width: 48%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+.style-card__media--warm .concept__title {
+  left: 6cqi;
+  font-size: 19cqi;
+  letter-spacing: 0.02em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .style-card:hover .concept__photo {
+    transform: scale(1.06);
+  }
+  .style-card:hover .style-card__media {
+    box-shadow: 0 18px 40px -24px rgba(31, 29, 28, 0.55);
+  }
+}
 .style-card__title {
   margin-top: 0.35rem;
   font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);
@@ -910,6 +999,13 @@ main > .section.contact {
 }
 
 /* ---------- Add-ons & care plans ---------- */
+.addons-wrap {
+  min-width: 0;
+}
+.addons__note {
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  color: var(--ink-soft);
+}
 .addons {
   min-width: 0;
   border-top: var(--line);
@@ -925,6 +1021,7 @@ main > .section.contact {
   font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem);
 }
 .addon__price {
+  margin: 0;
   align-self: baseline;
   text-align: right;
   font-family: var(--serif);
@@ -934,6 +1031,7 @@ main > .section.contact {
 }
 .addon__detail {
   grid-column: 1 / -1;
+  margin: 0;
   max-width: 40rem;
   color: var(--ink-soft);
 }
@@ -1171,8 +1269,8 @@ html.js [data-reveal].is-visible {
   }
   .matrix__vignette {
     background:
-      radial-gradient(120% 70% at 30% 45%, rgba(243, 234, 219, 0.92) 0%, rgba(243, 234, 219, 0.7) 50%, rgba(243, 234, 219, 0.15) 90%),
-      linear-gradient(to bottom, rgba(243, 234, 219, 0) 70%, var(--bg) 100%);
+      radial-gradient(120% 70% at 30% 45%, rgba(239, 227, 207, 0.92) 0%, rgba(239, 227, 207, 0.7) 50%, rgba(239, 227, 207, 0.15) 90%),
+      linear-gradient(to bottom, rgba(239, 227, 207, 0) 70%, var(--bg) 100%);
   }
   :root {
     --header-h: 56px;
