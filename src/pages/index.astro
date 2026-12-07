@@ -214,19 +214,20 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
           <div class="work-list">
             {c.demos.map((d, i) => (
               <article class="work-item" data-reveal>
-                <div class="work-card">
-                  <div class="work-card__media">
-                    <img
-                      src={d.image.src}
-                      srcset={d.image.srcset}
-                      sizes="(max-width: 1023px) 100vw, 33vw"
-                      alt={d.image.alt}
-                      width="1200"
-                      height="900"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
+                <div class={`work-card ${i % 2 ? 'work-card--flip' : ''}`}>
+                <div class="work-card__media">
+                  <img
+                    src={d.image.src}
+                    srcset={d.image.srcset}
+                    sizes="(max-width: 860px) 100vw, 55vw"
+                    alt={d.image.alt}
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="work-card__body">
                   <p class="work-card__num">{String(i + 1).padStart(2, '0')}</p>
                   <h3 class="work-card__title">{d.title}</h3>
                   <ul class="tags" aria-label="Features">
@@ -239,7 +240,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                   </p>
                   {d.url ? (
                     <a
-                      class="btn btn--primary work-card__btn"
+                      class="btn btn--primary"
                       href={d.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -248,10 +249,11 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                       Open Live Site <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
-                    <span class="btn btn--ghost work-card__btn is-disabled" aria-disabled="true">
+                    <span class="btn btn--ghost is-disabled" aria-disabled="true">
                       Live demo coming soon
                     </span>
                   )}
+                </div>
                 </div>
               </article>
             ))}
