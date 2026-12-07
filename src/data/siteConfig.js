@@ -12,6 +12,8 @@ const photo = (id, alt, credit) => ({
 export const siteConfig = {
   siteUrl: 'https://voroninastudio.com',
   brandName: 'Anastasiia Voronina',
+  studioName: 'Voronina Studio',
+  ownerName: 'Anastasiia Voronina',
   roleLabel: 'Hospitality Web Design',
   email: 'hello@voroninastudio.com',
   instagramUrl: 'https://instagram.com/',

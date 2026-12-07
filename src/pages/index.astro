@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { siteConfig as c } from '../data/siteConfig.js';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const title = `${c.brandName} — ${c.roleLabel}`;
 const description =
@@ -47,6 +48,7 @@ const plans = [
     desc: 'Direct pre-orders and table requests with pickup payment and zero platform commissions.',
     lead: 'Everything in Essential, plus:',
     features: [
+      'Choice of 1 interactive system: Pickup Pre-Order Catalog OR Table Reservation Request Form',
       'Pre-order or table booking request form with pay-at-pickup flow',
       'Automatic Google Sheets sync & instant email alerts',
       'Visual item cards & signature highlights section',
@@ -66,6 +68,37 @@ const plans = [
       'Dedicated catering, events & wholesale inquiry section',
     ],
     cta: 'Start with Flagship',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How long does it take to build the website?',
+    a: 'Once your 50% deposit and all content (menu, prices, photos, and business hours) are received, your initial working preview is delivered within 5 business days. After you review it, we complete any included refinements and launch on your custom domain.',
+  },
+  {
+    q: 'How does payment work?',
+    a: 'Projects are split into 50% upfront to reserve your production slot and 50% upon your approval of the working preview, right before connecting your domain and going live.',
+  },
+  {
+    q: 'Will I own my website and domain?',
+    a: 'Yes, 100%. You register your custom domain and free Cloudflare hosting account in your own name — either using our simple step-by-step Launch Checklist or together during a quick 10-minute setup call. Once the final balance is paid, full ownership transfers to you.',
+  },
+  {
+    q: 'What do I need to prepare before we start?',
+    a: 'Just your menu items with prices and allergen notes, your business hours and location details, and a handful of photos (or permission to curate photos from your existing Instagram or Google Maps profile). No technical experience is required.',
+  },
+  {
+    q: 'Can customers place pre-orders or book tables on the site?',
+    a: 'Yes. Depending on your selected package, we can set up custom pre-order pickup windows (with daily cut-off times and Google Sheets order tracking) or integrate seamless table booking directly into your site.',
+  },
+  {
+    q: 'Are there any monthly subscription fees after launch?',
+    a: 'No recurring studio fees. Your site is built on modern static architecture hosted on Cloudflare’s free tier, so your only ongoing cost is your annual domain renewal (typically $10–$15/year).',
+  },
+  {
+    q: 'How many revisions are included?',
+    a: 'Every package includes 2 rounds of revisions after the working preview is delivered, so we can fine-tune texts, photos, and layout details before launch.',
   },
 ];
 
@@ -283,12 +316,35 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
         </div>
       </section>
 
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container split">
+          <div class="split__aside" data-reveal>
+            <p class="eyebrow"><span class="index">04 —</span> FAQ</p>
+            <h2 id="faq-title" class="section__title">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq" data-reveal-stagger>
+            {faqs.map((f) => (
+              <details class="faq__item">
+                <summary class="faq__q">
+                  <span class="faq__q-text">{f.q}</span>
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq__a">
+                  <p>{f.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <!-- Contact -->
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div class="container contact__inner" data-reveal-stagger>
-          <p class="eyebrow"><span class="index">04 —</span> Contact</p>
+          <p class="eyebrow"><span class="index">05 —</span> Contact</p>
           <h2 id="contact-title" class="contact__title">Ready to upgrade your online presence?</h2>
-          <p class="contact__email">{c.email}</p>
+          <p class="contact__email"><a href={`mailto:${c.email}`}>{c.email}</a></p>
           <div class="btn-row btn-row--center">
             <a
               class="btn btn--primary"
@@ -314,14 +370,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer__inner">
-        <p>© 2026 {c.brandName}</p>
-        <p>
-          Photography from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.
-        </p>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <dialog class="mail-sheet" aria-labelledby="mail-sheet-title" data-mail-sheet>
       <form method="dialog" class="mail-sheet__inner">

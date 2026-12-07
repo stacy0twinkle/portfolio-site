@@ -1,0 +1,135 @@
+---
+import '../styles/global.css';
+import { siteConfig as c } from '../data/siteConfig.js';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const title = `Privacy Policy — ${c.studioName}`;
+const description = `How ${c.studioName} (${c.ownerName}) collects, uses and protects personal data.`;
+const canonical = new URL('/privacy/', Astro.site).href;
+const updated = 'December 7, 2026';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#FAF8F5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="logo" href="/" aria-label={`${c.brandName}, home`}>
+          {c.brandName.toUpperCase().split(' ').map((w) => <span class="logo__word">{w}</span>)}
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav">
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="legal">
+      <div class="container legal__inner">
+        <p class="eyebrow">Legal</p>
+        <h1 class="legal__title">Privacy Policy</h1>
+        <p class="legal__updated">Last updated: {updated}</p>
+
+        <h2>1. Who we are</h2>
+        <p>
+          This website, <a href={c.siteUrl}>{c.siteUrl.replace('https://', '')}</a>, is operated by
+          {' '}{c.ownerName}, trading as {c.studioName} (“we”, “us”), an independent web design studio
+          for cafés, bakeries and restaurants. {c.ownerName} is the owner of the studio and the
+          controller of any personal data described in this policy.
+        </p>
+        <p>
+          Contact for all privacy matters: <a href={`mailto:${c.email}`}>{c.email}</a>
+        </p>
+
+        <h2>2. What data we collect</h2>
+        <p><strong>Information you send us.</strong> When you contact us by email or through the inquiry
+          template on this site, we receive the details you choose to share, such as your name, business
+          name, email address, phone number, Instagram or website link, and a description of your project.</p>
+        <p><strong>Client project information.</strong> If we work together, we also process the content you
+          provide for your website (menu items, prices, opening hours, photos, location details) and the
+          billing details needed to invoice you.</p>
+        <p><strong>Technical data.</strong> When you visit this site, our hosting and content-delivery
+          providers automatically process standard technical information, such as your IP address, browser
+          type and the pages requested, in order to deliver the site and protect it against abuse.</p>
+        <p>This website does not use analytics, advertising trackers or marketing cookies, and it does not
+          set cookies of its own.</p>
+
+        <h2>3. How we use your data</h2>
+        <ul>
+          <li>To reply to your inquiry and prepare a proposal or quote.</li>
+          <li>To deliver, launch and support the website we build for you.</li>
+          <li>To issue invoices, receive payments and keep accounting records.</li>
+          <li>To keep this website secure and working properly.</li>
+        </ul>
+        <p>We never sell your personal data and never use it for advertising.</p>
+
+        <h2>4. Legal basis</h2>
+        <p>Where data-protection laws such as the GDPR apply, we process your data because it is necessary
+          to take steps at your request before entering into a contract and to perform that contract; to
+          comply with legal obligations such as tax and accounting rules; and for our legitimate interest in
+          running and securing this website.</p>
+
+        <h2>5. Service providers</h2>
+        <p>We share data only with providers that help us run the studio, and only as far as needed:</p>
+        <ul>
+          <li><strong>Hosting and delivery:</strong> Render and Cloudflare host and deliver this website.</li>
+          <li><strong>Email:</strong> our email provider stores the messages you send us.</li>
+          <li><strong>Fonts and images:</strong> fonts are loaded from Google Fonts and photos from Unsplash,
+            which receive your IP address when your browser requests these files.</li>
+          <li><strong>Payments:</strong> invoices and payments are handled by third-party payment providers
+            (for example, Payoneer or Stripe). Card and bank details are entered directly with those
+            providers; we never see or store full card numbers.</li>
+        </ul>
+        <p>Some of these providers may process data outside your country, including in the United States.
+          Where required, such transfers are protected by appropriate safeguards, such as Standard
+          Contractual Clauses.</p>
+
+        <h2>6. How long we keep data</h2>
+        <p>Inquiries that do not lead to a project are deleted within 24 months of our last contact. Client
+          project and billing records are kept for as long as required by applicable tax and accounting law,
+          and then deleted.</p>
+
+        <h2>7. Your rights</h2>
+        <p>Depending on where you live, you may have the right to access, correct or delete your personal
+          data, to restrict or object to its processing, to receive a copy of it, and to withdraw consent at
+          any time. To use any of these rights, email <a href={`mailto:${c.email}`}>{c.email}</a>. You also
+          have the right to lodge a complaint with your local data-protection authority.</p>
+
+        <h2>8. Security</h2>
+        <p>This site is served only over HTTPS with strict security headers, and we limit access to your
+          information to what is needed to work on your project.</p>
+
+        <h2>9. Children</h2>
+        <p>Our services are intended for businesses. We do not knowingly collect data from children
+          under 16.</p>
+
+        <h2>10. Changes to this policy</h2>
+        <p>We may update this policy from time to time. The latest version is always published on this page,
+          with the date of the last update shown at the top.</p>
+
+        <p class="legal__back"><a class="btn btn--ghost" href="/">Back to the website</a></p>
+      </div>
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>

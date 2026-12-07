@@ -1,0 +1,16 @@
+---
+import { siteConfig as c } from '../data/siteConfig.js';
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <p>© {year} {c.studioName} · {c.ownerName}</p>
+    <ul class="footer__links">
+      <li><a href={`mailto:${c.email}`}>{c.email}</a></li>
+      <li><a href="/privacy/">Privacy Policy</a></li>
+      <li>
+        Photography from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>
+      </li>
+    </ul>
+  </div>
+</footer>
