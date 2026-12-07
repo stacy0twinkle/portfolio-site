@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { siteConfig as c } from '../data/siteConfig.js';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const title = `${c.brandName} — ${c.roleLabel}`;
+const title = `${c.studioName} — ${c.roleLabel}`;
 const description =
   'Bespoke websites for cafés, bakeries and restaurants. One-time flat fee, no monthly subscriptions, launched in as little as 5 days.';
 
@@ -139,7 +139,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
     <meta property="og:type" content="website" />
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={c.brandName} />
+    <meta property="og:site_name" content={c.studioName} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
