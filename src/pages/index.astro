@@ -5,7 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 
 const title = `${c.brandName} — ${c.roleLabel}`;
 const description =
-  'Bespoke websites for cafés, bakeries and restaurants. One-time flat fee, no monthly subscriptions, launched in 5 days.';
+  'Bespoke websites for cafés, bakeries and restaurants. One-time flat fee, no monthly subscriptions, launched in as little as 5 days.';
 
 const reasons = [
   {
@@ -74,7 +74,7 @@ const plans = [
 const faqs = [
   {
     q: 'How long does it take to build the website?',
-    a: 'Once your 50% deposit and all content (menu, prices, photos, and business hours) are received, your initial working preview is delivered within 5 business days. After you review it, we complete any included refinements and launch on your custom domain.',
+    a: 'Once your 50% deposit and your menu, prices, photos, and business hours are received, we deliver your initial working preview within 5 to 14 business days depending on your selected package. After you review it, we complete any included refinements and launch on your custom domain.',
   },
   {
     q: 'How does payment work?',
@@ -86,15 +86,15 @@ const faqs = [
   },
   {
     q: 'What do I need to prepare before we start?',
-    a: 'Just your menu items with prices and allergen notes, your business hours and location details, and a handful of photos (or permission to curate photos from your existing Instagram or Google Maps profile). No technical experience is required.',
+    a: 'Just your menu items with prices and allergen notes, your business hours, your address, and a handful of photos. If you do not have a photo folder ready, we can curate and enhance clean images directly from your existing Instagram or Google Maps profile. No technical experience is required.',
   },
   {
     q: 'Can customers place pre-orders or book tables on the site?',
-    a: 'Yes. Depending on your selected package, we can set up custom pre-order pickup windows (with daily cut-off times and Google Sheets order tracking) or integrate seamless table booking directly into your site.',
+    a: 'Yes. Depending on your selected package, we can set up a custom pre-order pickup system with daily cut-off times and Google Sheets order tracking, or integrate a seamless table booking form directly into your site.',
   },
   {
     q: 'Are there any monthly subscription fees after launch?',
-    a: 'No recurring studio fees. Your site is built on modern static architecture hosted on Cloudflare’s free tier, so your only ongoing cost is your annual domain renewal (typically $10–$15/year).',
+    a: "No mandatory studio fees. Your site is built on modern static architecture hosted on Cloudflare's free tier, so your only required ongoing cost is your annual domain renewal, typically $10 to $15 per year. If you want us to handle ongoing menu and photo updates for you, an optional $89/month care plan is available.",
   },
   {
     q: 'How many revisions are included?',
@@ -186,7 +186,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
           <div class="hero__copy" data-reveal-stagger>
             <p class="eyebrow">Web design for cafés, bakeries &amp; restaurants</p>
             <h1 id="hero-title" class="hero__title">
-              Bespoke websites for independent hospitality — <em>launched in 5&nbsp;days.</em>
+              Bespoke websites for independent hospitality — <em>launched in as little as 5&nbsp;days.</em>
             </h1>
             <p class="hero__lead">
               One-time flat fee. Zero monthly platform subscriptions. Fast, mobile-first menus
@@ -304,6 +304,15 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
               </article>
             ))}
           </div>
+
+          <aside class="care" aria-labelledby="care-title" data-reveal>
+            <h3 id="care-title" class="care__title">Optional Monthly Care — <span class="care__price">$89/month</span></h3>
+            <p class="care__text">
+              Prefer not to manage updates yourself? Every website can be run completely free of monthly fees,
+              or you can add optional monthly care for menu updates, price changes, new photo swaps, and
+              priority support. Cancel anytime.
+            </p>
+          </aside>
 
           <p class="how" data-reveal>
             <span class="label">How it works:</span>
