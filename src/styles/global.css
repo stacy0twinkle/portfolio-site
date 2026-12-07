@@ -1023,11 +1023,8 @@ html.js [data-reveal].is-visible {
 
 @media (max-width: 420px) {
   .logo {
-    flex-direction: column;
-    gap: 0;
-    font-size: 0.82rem;
-    line-height: 1.05;
-    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
   }
   .nav {
     gap: 0.7rem;
