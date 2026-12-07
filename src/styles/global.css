@@ -673,6 +673,9 @@ main > .section--tint {
   display: inline;
   margin: 0;
 }
+.how > span {
+  white-space: nowrap;
+}
 
 /* ---------- Contact ---------- */
 .contact {
