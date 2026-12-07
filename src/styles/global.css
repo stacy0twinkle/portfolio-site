@@ -778,12 +778,34 @@ main > .section--tint {
   color: var(--accent-ink);
   white-space: nowrap;
 }
-.care__text {
+.care__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem clamp(1rem, 3vw, 2rem);
   color: var(--ink-soft);
-  max-width: 46rem;
+}
+.care__list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.care__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--accent);
+}
+.plans__note {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-align: center;
 }
 @media (max-width: 860px) {
-  .care {
+  .care,
+  .care__list {
     grid-template-columns: minmax(0, 1fr);
   }
 }

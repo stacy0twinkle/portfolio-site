@@ -34,7 +34,7 @@ const plans = [
     desc: 'Fast, mobile-first website designed to turn local searches into daily guests.',
     lead: null,
     features: [
-      'Custom design tailored to your brand',
+      'Single-page custom website tailored to your brand',
       'Interactive, easy-to-read mobile menu',
       'Google Maps integration, hours & one-tap call',
       'Custom domain connection included',
@@ -52,7 +52,8 @@ const plans = [
     features: [
       'Choice of 1 interactive system: Pickup Pre-Order Catalog OR Table Reservation Request Form',
       'Pre-order or table booking request form with pay-at-pickup flow',
-      'Automatic Google Sheets sync & instant email alerts',
+      'Order Online button linked to Toast, Square, or Clover',
+      'Live Google Sheets menu sync with one-tap Sold Out toggle & instant email alerts',
       'Visual item cards & signature highlights section',
       'Basic local SEO & social share preview setup',
     ],
@@ -63,12 +64,15 @@ const plans = [
     price: '$1,650',
     days: 14,
     popular: false,
-    desc: 'Direct online checkout for pre-ordered cakes, gift cards, or coffee beans right on your site.',
+    desc: 'Direct online checkout for coffee beans, baked goods, or merch — plus a dedicated catering inquiry flow.',
     lead: 'Everything in Signature, plus:',
     features: [
-      'Online card & Apple Pay checkout via Stripe Payment Links',
-      'Bilingual website support (up to 2 languages)',
-      'Dedicated catering, events & wholesale inquiry section',
+      'Up to 3 custom pages (e.g., Home, Shop/Menu & Catering)',
+      'Light e-commerce store: on-site Stripe & Apple Pay checkout and/or POS ordering link (Toast, Square, Clover)',
+      'Instant Stripe inventory & Sold Out control',
+      'Custom catering & event inquiry flow',
+      'Bilingual support (2 languages included)',
+      'Flexible menu architecture: static editorial menu or live Google Sheets sync, included on request and tailored to your venue',
     ],
     cta: 'Start with Flagship',
   },
@@ -97,7 +101,7 @@ const faqs = [
   },
   {
     q: 'Are there any monthly subscription fees after launch?',
-    a: "No mandatory studio fees. Your site is built on modern static architecture hosted on Cloudflare's free tier, so your only required ongoing cost is your annual domain renewal, typically $10 to $15 per year. If you want us to handle ongoing menu and photo updates for you, an optional $89/month care plan is available.",
+    a: "No mandatory studio fees. Your site is built on modern static architecture hosted on Cloudflare's free tier, so your only required ongoing cost is your annual domain renewal, typically $10 to $15 per year. If you want us to handle ongoing menu and photo updates for you, an optional $89/month care plan covers up to 2 hours of updates per month.",
   },
   {
     q: 'How many revisions are included?',
@@ -318,13 +322,19 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
             ))}
           </div>
 
+          <p class="plans__note" data-reveal>
+            Need extra inner pages, a custom CMS dashboard, an extra language, or a one-off menu update?
+            Additional pages start at $200 — flat-rate add-ons available upon request.
+          </p>
+
           <aside class="care" aria-labelledby="care-title" data-reveal>
             <h3 id="care-title" class="care__title">Optional Monthly Care — <span class="care__price">$89/month</span></h3>
-            <p class="care__text">
-              Prefer not to manage updates yourself? Every website can be run completely free of monthly fees,
-              or you can add optional monthly care for menu updates, price changes, new photo swaps, and
-              priority support. Cancel anytime.
-            </p>
+            <ul class="care__list">
+              <li>Up to 2 hours of menu, price, photo, and schedule updates per month</li>
+              <li>24–48 business hour turnaround</li>
+              <li>Hosting, SSL, and form delivery monitoring included</li>
+              <li>Excludes new pages or custom features; cancel anytime</li>
+            </ul>
           </aside>
 
           <p class="how" data-reveal>
