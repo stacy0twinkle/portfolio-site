@@ -399,18 +399,20 @@ main > .section--tint {
 /* ---------- Work ---------- */
 .work-list {
   display: grid;
-  gap: clamp(3.5rem, 9vw, 7rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
 }
 .work-item {
   min-width: 0;
+  display: flex;
 }
+/* Identical cards: same-size photo on top, text below, button pinned to the bottom. */
 .work-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(1.75rem, 5vw, 4.5rem);
-  align-items: center;
-  padding: clamp(0.75rem, 2vw, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(0.75rem, 1.5vw, 1rem) clamp(0.75rem, 1.5vw, 1rem) clamp(1.25rem, 2.5vw, 1.75rem);
   border: var(--line);
   border-radius: 6px;
   background: #fff;
@@ -442,9 +444,6 @@ main > .section--tint {
 .work-card__title {
   transition: color 0.4s var(--ease);
 }
-.work-card--flip .work-card__media {
-  order: 2;
-}
 .work-card__media {
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -463,16 +462,17 @@ main > .section--tint {
     transform: scale(1.04);
   }
 }
-.work-card__body {
-  min-width: 0;
+.work-card > :not(.work-card__media) {
+  margin-inline: clamp(0.25rem, 1vw, 0.75rem);
 }
 .work-card__num {
+  margin-top: 1.5rem;
   font-family: var(--serif);
   font-size: 1.1rem;
   color: var(--accent-ink);
 }
 .work-card__title {
-  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
   margin-top: 0.35rem;
 }
 .tags {
@@ -500,8 +500,51 @@ main > .section--tint {
   border-top: var(--line);
   color: var(--ink-soft);
 }
-.work-card__body .btn {
-  margin-top: 1.75rem;
+.work-card__btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.work-card__benefit {
+  margin-bottom: 1.75rem;
+}
+.btn.is-disabled {
+  cursor: default;
+  border-color: rgba(22, 21, 19, 0.25);
+  color: var(--ink-soft);
+}
+.btn.is-disabled:hover {
+  background: transparent;
+  color: var(--ink-soft);
+}
+/* Desktop: rows line up across the three cards (photo, number, title, tags, text, owner note, button). */
+@media (min-width: 1024px) {
+  @supports (grid-template-rows: subgrid) {
+    .work-list {
+      grid-template-rows: repeat(7, auto);
+      row-gap: 0;
+    }
+    .work-item {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+    }
+    .work-card {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+    }
+    .work-card__btn {
+      align-self: end;
+      justify-self: start;
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .work-list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
 }
 
 /* ---------- Why static ---------- */
@@ -977,12 +1020,8 @@ html.js [data-reveal].is-visible {
 }
 
 @media (max-width: 860px) {
-  .work-card,
   .split {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .work-card--flip .work-card__media {
-    order: 0;
   }
   .split__aside {
     position: static;
