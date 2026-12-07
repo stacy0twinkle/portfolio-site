@@ -1,32 +1,7 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Stagger groups: mark children as reveal targets with an index.
-  document.querySelectorAll('[data-reveal-stagger]').forEach((group) => {
-    [...group.children].forEach((child, i) => {
-      child.setAttribute('data-reveal', '');
-      child.style.setProperty('--i', String(i));
-    });
-  });
-
-  const targets = document.querySelectorAll('[data-reveal]');
-  if (reduce || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible');
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
-    );
-    targets.forEach((el) => io.observe(el));
-  }
-
+  // No scroll reveals: content is visible from the start; only the hero enters once, in CSS.
 
   // ---------- Hero: micro-cell matrix (canvas) + cursor light + scroll depth ----------
   const hero = document.querySelector('[data-hero]');
@@ -269,7 +244,7 @@
       const label = btn.querySelector('[data-copy-label]');
       const msg = ok ? 'Copied!' : 'Press Ctrl+C to copy';
       if (label) {
-        label.textContent = ok ? 'Copied!' : 'Copy Email';
+        label.textContent = ok ? 'Copied!' : 'Copy email';
       }
       if (status) status.textContent = ok ? 'Email address copied to clipboard' : msg;
       if (toast) {
@@ -279,7 +254,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast && toast.classList.remove('is-visible');
-        if (label) label.textContent = 'Copy Email';
+        if (label) label.textContent = 'Copy email';
       }, 2000);
     });
   });

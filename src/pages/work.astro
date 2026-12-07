@@ -7,28 +7,31 @@ const title = `Work — ${c.studioName}`;
 const description =
   'Three live demo websites for hospitality, each built for a distinct concept: an evening wine bar, an artisan bakery, and a specialty coffee roastery.';
 
-// Mood directions. Each media block is a placeholder: swap the swatches for an <img> hero screenshot when ready.
+// Style directions, each shown by the live demo that uses it.
 const directions = [
   {
-    key: 'warm',
-    name: 'Warm Minimalist',
+    shot: 'ember',
+    name: 'Warm minimalist',
     sub: 'Light editorial',
-    suits: 'Bright cafés, bakeries, and brunch spots where daylight and pastries do the talking.',
-    swatches: ['Linen', 'Oat', 'Caramel'],
+    suits: 'Bright cafés, bakeries and brunch spots where daylight and pastries do the talking.',
+    demo: 'Ember & Sue',
+    url: 'https://ember-and-sue.onrender.com',
   },
   {
-    key: 'green',
-    name: 'Deep Botanical Green',
-    sub: 'Calm and natural',
-    suits: 'Plant-filled cafés, matcha bars, and natural wine spots with a slower, greener pace.',
-    swatches: ['Forest', 'Sage', 'Cream'],
+    shot: 'kora',
+    name: 'Rich espresso',
+    sub: 'Warm and roasted',
+    suits: 'Specialty coffee shops and roasteries that sell beans and want their cups front and center.',
+    demo: 'Kora Coffee',
+    url: 'https://kora-coffee.onrender.com',
   },
   {
-    key: 'espresso',
-    name: 'Rich Espresso',
-    sub: 'Moody and intimate',
-    suits: 'Roasteries, evening wine and cocktail bars, and chocolatiers that glow after dark.',
-    swatches: ['Espresso', 'Walnut', 'Brass'],
+    shot: 'vespera',
+    name: 'Moody evening',
+    sub: 'Dark and intimate',
+    suits: 'Restaurants, wine bars and cocktail rooms that come alive after dark.',
+    demo: 'Vespera',
+    url: 'https://vespera.voroninastudio.com',
   },
 ];
 ---
@@ -36,7 +39,7 @@ const directions = [
   <section class="section page-head" aria-labelledby="work-title">
     <div class="container">
       <div class="section__head" data-reveal>
-        <p class="eyebrow"><span class="index">01 —</span> Selected Work</p>
+        <p class="eyebrow"><span class="index">01 —</span> Selected work</p>
         <h1 id="work-title" class="page-head__title">Live Demos</h1>
         <p class="page-head__lead">
           Three standalone demo sites, each built for a distinct hospitality concept and a different package.
@@ -81,7 +84,7 @@ const directions = [
                     rel="noopener noreferrer"
                     aria-label={`Open the ${d.shortName} live demo in a new tab`}
                   >
-                    Open Live Demo <span aria-hidden="true">↗</span>
+                    Open live demo <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
                   <span class="btn btn--ghost is-disabled" aria-disabled="true">
@@ -105,14 +108,27 @@ const directions = [
       <ul class="styles" data-reveal-stagger>
         {directions.map((s) => (
           <li class="style-card">
-            <div class={`style-card__media style-card__media--${s.key}`} aria-hidden="true">
-              <span class="style-card__swatches">
-                {s.swatches.map(() => <span class="style-card__swatch"></span>)}
+            <div class="style-card__media browser">
+              <span class="browser__bar" aria-hidden="true">
+                <span class="browser__dots"><span></span><span></span><span></span></span>
               </span>
+              <img
+                src={`/work/shot-${s.shot}-720.jpg`}
+                srcset={`/work/shot-${s.shot}-720.jpg 720w, /work/shot-${s.shot}-1440.jpg 1440w`}
+                sizes="(max-width: 860px) 100vw, 33vw"
+                alt={`${s.demo} demo website, home screen`}
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <p class="label">{s.sub}</p>
             <h3 class="style-card__title">{s.name}</h3>
             <p class="style-card__text">{s.suits}</p>
+            <a class="style-card__link" href={s.url} target="_blank" rel="noopener noreferrer">
+              See it in {s.demo} <span aria-hidden="true">↗</span>
+            </a>
           </li>
         ))}
       </ul>
