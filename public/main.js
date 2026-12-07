@@ -26,7 +26,9 @@
     );
     targets.forEach((el) => io.observe(el));
   }
-
+  // The hero opens on load (~200 ms), never waits for scroll: its buttons sit low on some screens.
+  const heroItems = document.querySelectorAll('[data-hero] [data-reveal]');
+  setTimeout(() => heroItems.forEach((el) => el.classList.add('is-visible')), reduce ? 0 : 200);
 
   // ---------- Hero: micro-cell matrix (canvas) + cursor light + scroll depth ----------
   const hero = document.querySelector('[data-hero]');
@@ -74,7 +76,7 @@
       const useWave = !finePointer && !reduce;
       const inset = 2.5, size = cell - inset * 2;
 
-      ctx.fillStyle = '#B07D56';
+      ctx.fillStyle = '#8C8A86';
       for (let r = 0; r < rows; r++) {
         const cy = r * cell + cell / 2;
         for (let c = 0; c < cols; c++) {
@@ -99,7 +101,7 @@
       if (pointerIn) {
         const c = Math.floor(pcx / cell), r = Math.floor(pcy / cell);
         ctx.globalAlpha = 0.9;
-        ctx.strokeStyle = '#8A5E3C';
+        ctx.strokeStyle = '#5E5B57';
         ctx.lineWidth = 1;
         ctx.strokeRect(c * cell + 0.5, r * cell + 0.5, cell - 1, cell - 1);
       }

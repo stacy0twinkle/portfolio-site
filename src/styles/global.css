@@ -1,11 +1,19 @@
 :root {
-  --bg: #faf8f5;
-  --bg-tint: #f3efe9;
-  --ink: #161513;
-  --ink-soft: rgba(22, 21, 19, 0.72);
-  --accent: #b07d56;
-  --accent-ink: #8a5e3c;
-  --line: 1px solid rgba(22, 21, 19, 0.12);
+  /* Milky cream ground, charcoal type, dark bordeaux for the italic, buttons and small marks. */
+  --bg: #faf6ee;
+  --bg-tint: #f2ece1;
+  --surface: #fffdf8;
+  --ink: #1f1d1c;
+  --ink-soft: rgba(31, 29, 28, 0.72);
+  --accent: #6e1a2b;
+  --accent-ink: #6e1a2b;
+  --line: 1px solid rgba(31, 29, 28, 0.12);
+  --espresso: #1f1d1c;
+  --cream: #faf6ee;
+  --accent-on-dark: #e6dccb;
+  --cta: #6e1a2b;
+  --cta-hover: #85223a;
+  --cta-text: #6e1a2b;
   --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --header-h: 64px;
@@ -182,12 +190,13 @@ a {
   transform: translate3d(0, 1px, 0);
 }
 .btn--primary {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #fff;
 }
 .btn--primary:hover {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
 }
 .btn--ghost {
   background: transparent;
@@ -215,7 +224,7 @@ a {
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: rgba(250, 248, 245, 0.82);
+  background: rgba(250, 246, 238, 0.82);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid transparent;
@@ -223,7 +232,7 @@ a {
 }
 .site-header.is-scrolled {
   border-bottom: var(--line);
-  background: rgba(250, 248, 245, 0.92);
+  background: rgba(250, 246, 238, 0.92);
 }
 .header__inner {
   height: 100%;
@@ -304,10 +313,10 @@ html.js .hero.is-ready .hero__bg {
 /* Architectural grid: hairline cells + a stronger line every 4 cells. Static, painted once. */
 .matrix__grid {
   background-image:
-    linear-gradient(rgba(22, 21, 19, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22, 21, 19, 0.075) 1px, transparent 1px),
-    linear-gradient(rgba(22, 21, 19, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22, 21, 19, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(31, 29, 28, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 29, 28, 0.075) 1px, transparent 1px),
+    linear-gradient(rgba(31, 29, 28, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 29, 28, 0.04) 1px, transparent 1px);
   background-size:
     calc(var(--cell) * 4) calc(var(--cell) * 4),
     calc(var(--cell) * 4) calc(var(--cell) * 4),
@@ -325,7 +334,7 @@ html.js .hero.is-ready .hero__bg {
   height: 520px;
   margin: -260px 0 0 -260px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(176, 125, 86, 0.2), rgba(176, 125, 86, 0.07) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(120, 118, 114, 0.18), rgba(120, 118, 114, 0.06) 55%, transparent);
   transform: translate3d(var(--x, -999px), var(--y, -999px), 0);
   opacity: 0;
   transition: opacity 0.6s var(--ease);
@@ -337,8 +346,8 @@ html.js .hero.is-ready .hero__bg {
 /* Paper vignette under the copy keeps the headline crisp over the matrix. */
 .matrix__vignette {
   background:
-    radial-gradient(70% 75% at 22% 50%, rgba(250, 248, 245, 0.94) 0%, rgba(250, 248, 245, 0.78) 45%, rgba(250, 248, 245, 0) 80%),
-    linear-gradient(to bottom, rgba(250, 248, 245, 0) 70%, var(--bg) 100%);
+    radial-gradient(70% 75% at 22% 50%, rgba(250, 246, 238, 0.94) 0%, rgba(250, 246, 238, 0.78) 45%, rgba(250, 246, 238, 0) 80%),
+    linear-gradient(to bottom, rgba(250, 246, 238, 0) 70%, var(--bg) 100%);
 }
 .hero__inner {
   position: relative;
@@ -355,7 +364,7 @@ html.js .hero.is-ready .hero__bg {
 }
 .hero__title em {
   font-style: italic;
-  color: var(--accent-ink);
+  color: var(--cta-text);
 }
 .hero__lead {
   margin-top: 1.5rem;
@@ -384,7 +393,7 @@ main > .section--tint {
 .hero + .section {
   border-top: 0;
   border-radius: clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px) 0 0;
-  box-shadow: 0 -1px 0 rgba(22, 21, 19, 0.1), 0 -24px 60px -30px rgba(22, 21, 19, 0.25);
+  box-shadow: 0 -1px 0 rgba(31, 29, 28, 0.1), 0 -24px 60px -30px rgba(31, 29, 28, 0.25);
 }
 
 /* ---------- Sections ---------- */
@@ -417,7 +426,7 @@ main > .section--tint {
   padding: clamp(0.75rem, 2vw, 1.25rem);
   border: var(--line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   transition: transform 0.6s var(--ease), border-color 0.5s var(--ease);
 }
 /* Soft elevation lives on a pseudo-element so only its opacity animates. */
@@ -426,7 +435,7 @@ main > .section--tint {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 1px 0 rgba(176, 125, 86, 0.25), 0 22px 50px -28px rgba(22, 21, 19, 0.35);
+  box-shadow: 0 1px 0 rgba(110, 26, 43, 0.25), 0 22px 50px -28px rgba(31, 29, 28, 0.35);
   opacity: 0;
   transition: opacity 0.6s var(--ease);
   pointer-events: none;
@@ -434,7 +443,7 @@ main > .section--tint {
 @media (hover: hover) and (pointer: fine) {
   .work-card:hover {
     transform: translate3d(0, -6px, 0);
-    border-color: rgba(176, 125, 86, 0.55);
+    border-color: rgba(110, 26, 43, 0.55);
   }
   .work-card:hover::after {
     opacity: 1;
@@ -508,7 +517,7 @@ main > .section--tint {
 }
 .btn.is-disabled {
   cursor: default;
-  border-color: rgba(22, 21, 19, 0.25);
+  border-color: rgba(31, 29, 28, 0.25);
   color: var(--ink-soft);
 }
 .btn.is-disabled:hover {
@@ -569,7 +578,7 @@ main > .section--tint {
   flex-direction: column;
   padding: clamp(1.75rem, 4vw, 2.75rem);
   border: var(--line);
-  background: #fff;
+  background: var(--surface);
   min-width: 0;
 }
 .plan--popular {
@@ -645,7 +654,7 @@ main > .section--tint {
   color: var(--ink);
 }
 .plan--popular .plan__time {
-  border-color: rgba(176, 125, 86, 0.45);
+  border-color: rgba(110, 26, 43, 0.45);
 }
 .plan__features {
   display: grid;
@@ -685,12 +694,46 @@ main > .section--tint {
   overflow-wrap: anywhere;
 }
 
+/* Dark espresso finale: contact block and footer share one ground. */
+main > .section.contact,
+.site-footer {
+  background: var(--espresso);
+  color: var(--cream);
+}
+main > .section.contact {
+  border-top: 0;
+}
+.contact .eyebrow {
+  color: var(--accent-on-dark);
+}
+.contact .index {
+  color: rgba(241, 237, 228, 0.6);
+}
+.contact__email {
+  color: var(--accent-on-dark);
+}
+.contact .btn--ghost,
+.contact .btn--link {
+  border-color: rgba(241, 237, 228, 0.55);
+  color: var(--cream);
+}
+.contact .btn--link {
+  border-color: transparent;
+}
+.contact .btn--ghost:hover {
+  background: var(--cream);
+  color: var(--espresso);
+}
+.contact :focus-visible {
+  outline-color: var(--accent-on-dark);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
-  border-top: var(--line);
+  border-top: 1px solid rgba(241, 237, 228, 0.12);
   padding-block: 2rem;
   font-size: 0.82rem;
-  color: var(--ink-soft);
+  color: rgba(241, 237, 228, 0.7);
 }
 .footer__inner {
   display: flex;
@@ -720,7 +763,7 @@ main > .section--tint {
   color: var(--ink);
 }
 .mail-sheet::backdrop {
-  background: rgba(22, 21, 19, 0.45);
+  background: rgba(31, 29, 28, 0.45);
 }
 .mail-sheet[open] {
   animation: sheet-in 0.35s var(--ease);
@@ -844,7 +887,7 @@ main > .section--tint {
   height: 1.75rem;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 0 1px rgba(22, 21, 19, 0.08);
+  box-shadow: 0 0 0 1px rgba(31, 29, 28, 0.08);
 }
 .style-card__swatch:nth-child(1) { background: var(--s1); }
 .style-card__swatch:nth-child(2) { background: var(--s2); }
@@ -1126,8 +1169,8 @@ html.js [data-reveal].is-visible {
   }
   .matrix__vignette {
     background:
-      radial-gradient(120% 70% at 30% 45%, rgba(250, 248, 245, 0.92) 0%, rgba(250, 248, 245, 0.7) 50%, rgba(250, 248, 245, 0.15) 90%),
-      linear-gradient(to bottom, rgba(250, 248, 245, 0) 70%, var(--bg) 100%);
+      radial-gradient(120% 70% at 30% 45%, rgba(250, 246, 238, 0.92) 0%, rgba(250, 246, 238, 0.7) 50%, rgba(250, 246, 238, 0.15) 90%),
+      linear-gradient(to bottom, rgba(250, 246, 238, 0) 70%, var(--bg) 100%);
   }
   :root {
     --header-h: 56px;
