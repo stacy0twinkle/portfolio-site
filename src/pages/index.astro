@@ -105,7 +105,7 @@ const faqs = [
   },
 ];
 
-const ogImage = new URL('/og-image.jpg', Astro.site).href;
+const ogImage = new URL('/og-image.jpg?v=2', Astro.site).href;
 const canonical = new URL('/', Astro.site).href;
 // Strict encoding (also escapes ' ( ) etc.) so every mail client reads the template the same way.
 const enc = (v) => encodeURIComponent(v).replace(/[!'()*]/g, (ch) => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
@@ -144,7 +144,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Golden abstract light study with the initials A and V — Anastasiia Voronina, Hospitality Web Design" />
+    <meta property="og:image:alt" content="Golden abstract light study with the initials A and V — Voronina Studio, Hospitality Web Design" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#FAF8F5" />
