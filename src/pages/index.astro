@@ -29,6 +29,7 @@ const plans = [
   {
     name: 'Essential',
     price: '$750',
+    days: 5,
     popular: false,
     desc: 'Fast, mobile-first website designed to turn local searches into daily guests.',
     lead: null,
@@ -44,6 +45,7 @@ const plans = [
   {
     name: 'Signature',
     price: '$1,150',
+    days: 10,
     popular: true,
     desc: 'Direct pre-orders and table requests with pickup payment and zero platform commissions.',
     lead: 'Everything in Essential, plus:',
@@ -59,6 +61,7 @@ const plans = [
   {
     name: 'Flagship',
     price: '$1,650',
+    days: 14,
     popular: false,
     desc: 'Direct online checkout for pre-ordered cakes, gift cards, or coffee beans right on your site.',
     lead: 'Everything in Signature, plus:',
@@ -290,6 +293,7 @@ const gmailAndroid = `intent:${c.email}?subject=${mailSubject}&body=${mailBody}#
                   <span class="plan__from">From</span>
                   {p.price}
                   <span class="plan__note">One-time payment</span>
+                  <span class="plan__time">Delivered in {p.days} business days</span>
                 </p>
                 <p class="plan__desc">{p.desc}</p>
                 <div class="plan__body">
