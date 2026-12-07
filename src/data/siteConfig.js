@@ -53,18 +53,19 @@ export const siteConfig = {
     {
       title: 'Kora Coffee — Roastery & Café',
       shortName: 'Kora Coffee',
-      // Not deployed yet: set the live URL here and the card's button switches on automatically.
-      url: null,
+      url: 'https://kora-coffee.onrender.com',
       description:
         'Calm roastery storefront with fresh-roasted bean reservations for in-store pickup, office catering inquiries, and a menu that loads instantly on mobile.',
       ownerBenefit:
         'Regulars reserve their bag of beans before leaving home, and catering requests arrive as tidy emails instead of phone tag.',
       tags: ['Astro Static', 'Mobile-First', 'Pickup Reservations'],
-      image: photo(
-        '1554118811-1e0d58224f24',
-        'Sunlit café interior with wooden tables and hanging lamps',
-        'Unsplash'
-      ),
+      image: {
+        // Same photo as the Kora Coffee hero, cropped to 4:3 like the other cards.
+        src: '/work/kora-1200.jpg',
+        srcset: [640, 960, 1200, 1600].map((w) => `/work/kora-${w}.jpg ${w}w`).join(', '),
+        alt: 'Cappuccino with tulip latte art in a white cup, seen from above',
+        credit: 'Unsplash',
+      },
     },
   ],
 };
