@@ -58,7 +58,7 @@ export const siteConfig = {
         'Calm roastery storefront with fresh-roasted bean reservations for in-store pickup, office catering inquiries, and a menu that loads instantly on mobile.',
       ownerBenefit:
         'Regulars order and pay for their beans online by card before leaving home, so every pickup is already paid for, and catering requests arrive as tidy emails instead of phone tag.',
-      tags: ['Astro Static', 'Mobile-First', 'Pickup Reservations'],
+      tags: ['Astro Static', 'Mobile-First', 'Online Payments'],
       image: {
         // Same photo as the Kora Coffee hero, cropped to 4:3 like the other cards.
         src: '/work/kora-1200.jpg',
