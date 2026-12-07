@@ -31,6 +31,7 @@ const directions = [
   {
     key: 'warm',
     cafe: 'Sola',
+    script: 'Coffee House',
     name: 'Warm Minimalist',
     sub: 'Light editorial',
     suits: 'Bright cafés, bakeries, and brunch spots where daylight and pastries do the talking.',
@@ -113,7 +114,19 @@ const directions = [
           <li class="style-card">
             <div class={`style-card__media style-card__media--${s.key}`}>
               <div class="concept" aria-hidden="true">
+                {s.bg && (
+                  <img
+                    class="concept__bg"
+                    src={s.bg}
+                    alt=""
+                    width="701"
+                    height="526"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
                 <p class="concept__title">{s.cafe}</p>
+                {s.script && <p class="concept__script">{s.script}</p>}
                 <img
                   class="concept__photo"
                   src={s.img.src ?? photo(s.img.id, s.img.w, s.img.h)}
