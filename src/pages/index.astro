@@ -57,36 +57,20 @@ const steps = [
       <div class="matrix__vignette"></div>
     </div>
     <div class="container hero__inner" data-hero-content>
-      <div class="hero__copy">
-        <p class="eyebrow">Web design for cafés, bakeries and restaurants</p>
+      <div class="hero__copy" data-reveal-stagger>
+        <p class="eyebrow">Web design for cafés, bakeries &amp; restaurants</p>
         <h1 id="hero-title" class="hero__title">
           Clean, fast websites for cafés, bakeries &amp; <em>independent hospitality.</em>
         </h1>
         <p class="hero__lead">
-          Mobile-first menus that load fast, launched in as little as 5&nbsp;days. One flat fee from $750,
-          and the site is yours, with no monthly platform fees.
+          Mobile-first menus that load in a blink, launched in as little as 5&nbsp;days, and fully yours
+          to own, without monthly platform bloat.
         </p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/work/">See the demos</a>
-          <a class="btn btn--ghost" href="/pricing/">See prices</a>
+          <a class="btn btn--primary" href="/work/">View Work</a>
+          <a class="btn btn--ghost" href="/pricing/">Pricing</a>
         </div>
       </div>
-      <a class="hero__shot browser" href="/work/" aria-label="See the Kora Coffee demo and the other live demos">
-        <span class="browser__bar" aria-hidden="true">
-          <span class="browser__dots"><span></span><span></span><span></span></span>
-          <span class="browser__url">kora-coffee.onrender.com</span>
-        </span>
-        <img
-          src="/work/shot-kora-1440.jpg"
-          srcset="/work/shot-kora-720.jpg 720w, /work/shot-kora-1440.jpg 1440w"
-          sizes="(max-width: 960px) 100vw, 50vw"
-          alt="Kora Coffee demo website: home screen with a latte art photo and an Explore Menu button"
-          width="1440"
-          height="900"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </a>
     </div>
   </section>
 
@@ -116,7 +100,7 @@ const steps = [
     <div class="container">
       <div class="section__head" data-reveal>
         <p class="eyebrow"><span class="index">02 —</span> How it works</p>
-        <h2 id="process-title" class="section__title">Four steps from deposit to launch</h2>
+        <h2 id="process-title" class="section__title">Four calm steps from first email to launch.</h2>
       </div>
       <ol class="steps" data-reveal-stagger>
         {steps.map((s) => (

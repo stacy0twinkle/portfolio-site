@@ -109,8 +109,10 @@ a {
 
 /* ---------- Type helpers ---------- */
 .eyebrow {
-  font-size: 0.9rem;
+  font-size: 0.72rem;
   font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--accent-ink);
 }
 .index {
@@ -119,8 +121,10 @@ a {
 }
 .label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.7rem;
   font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--accent-ink);
   margin-bottom: 0.35rem;
 }
@@ -165,8 +169,10 @@ a {
   border: 1px solid var(--ink);
   border-radius: var(--radius);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease),
@@ -244,8 +250,10 @@ a {
 .nav a {
   display: inline-block;
   padding-block: 0.5rem;
-  font-size: 0.92rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration: none;
   background: linear-gradient(var(--accent), var(--accent)) 0 85% / 0 1px no-repeat;
   transition: background-size 0.4s var(--ease);
@@ -337,83 +345,12 @@ html.js .hero.is-ready .hero__bg {
   z-index: 10;
   transform-origin: 30% 40%;
 }
-.hero__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-}
 .hero__copy {
   min-width: 0;
-}
-@media (max-width: 960px) {
-  .hero__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero__shot {
-    max-width: 640px;
-  }
-}
-
-/* Browser frame around a demo screenshot (hero and style directions). */
-.browser {
-  display: block;
-  overflow: hidden;
-  border: var(--line);
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 24px 60px -32px rgba(22, 21, 19, 0.35);
-  text-decoration: none;
-  color: inherit;
-}
-.browser__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  height: 2rem;
-  padding-inline: 0.75rem;
-  border-bottom: var(--line);
-  background: var(--bg);
-}
-.browser__dots {
-  display: flex;
-  gap: 0.35rem;
-}
-.browser__dots span {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: rgba(22, 21, 19, 0.14);
-}
-.browser__url {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  text-align: center;
-  padding-right: 2.5rem;
-}
-.browser img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-}
-.hero__shot img {
-  transition: transform 0.8s var(--ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero__shot:hover img {
-    transform: scale(1.02);
-  }
+  max-width: 50rem;
 }
 .hero__title {
-  font-size: clamp(2.4rem, 1.3rem + 3.4vw, 4.8rem);
+  font-size: clamp(2.5rem, 1.4rem + 5vw, 6rem);
   margin-top: 1.25rem;
 }
 .hero__title em {
@@ -645,8 +582,10 @@ main > .section--tint {
   padding: 0.25rem 0.75rem;
   background: var(--accent);
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 .plan__name {
   font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
@@ -663,17 +602,19 @@ main > .section--tint {
 .plan__from {
   display: block;
   margin-bottom: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--accent-ink);
 }
 .plan__note {
   display: block;
   margin-top: 0.6rem;
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--ink-soft);
 }
 .plan__desc {
@@ -859,9 +800,55 @@ main > .section--tint {
 .style-card {
   min-width: 0;
 }
+/* Placeholder for a hero screenshot: a mood field with three palette swatches. */
 .style-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
   margin-bottom: 1.25rem;
+  border: var(--line);
+  border-radius: 6px;
+  overflow: hidden;
 }
+.style-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.style-card__media--warm {
+  --s1: #faf8f5;
+  --s2: #e6dccd;
+  --s3: #b07d56;
+  background: linear-gradient(160deg, #fbf9f6 0%, #efe7db 100%);
+}
+.style-card__media--green {
+  --s1: #1f3a2e;
+  --s2: #7d977a;
+  --s3: #ede6d8;
+  background: linear-gradient(160deg, #2b4a3b 0%, #1a3127 100%);
+}
+.style-card__media--espresso {
+  --s1: #2a1d17;
+  --s2: #6b4a3a;
+  --s3: #c9a27a;
+  background: linear-gradient(160deg, #3a2820 0%, #1f1511 100%);
+}
+.style-card__swatches {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.style-card__swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 1px rgba(22, 21, 19, 0.08);
+}
+.style-card__swatch:nth-child(1) { background: var(--s1); }
+.style-card__swatch:nth-child(2) { background: var(--s2); }
+.style-card__swatch:nth-child(3) { background: var(--s3); }
 .style-card__title {
   margin-top: 0.35rem;
   font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);
@@ -869,15 +856,6 @@ main > .section--tint {
 .style-card__text {
   margin-top: 0.5rem;
   color: var(--ink-soft);
-}
-.style-card__link {
-  display: inline-block;
-  margin-top: 0.75rem;
-  padding-block: 0.5rem;
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-  text-decoration-thickness: 1px;
 }
 @media (max-width: 860px) {
   .styles {
@@ -1074,8 +1052,10 @@ main > .section--tint {
   padding: 0.7rem 1.25rem;
   background: var(--ink);
   color: var(--bg);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   opacity: 0;
   transform: translate3d(-50%, 12px, 0);
   pointer-events: none;
@@ -1086,19 +1066,19 @@ main > .section--tint {
   transform: translate3d(-50%, 0, 0);
 }
 
-/* ---------- Hero entrance: once, on load ---------- */
-@keyframes rise {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); }
-  to { opacity: 1; transform: none; }
+/* ---------- Reveal (progressive enhancement) ---------- */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  filter: blur(8px);
+  transition: opacity 0.9s var(--ease), transform 1.1s var(--ease), filter 1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
-.hero__copy > *,
-.hero__shot {
-  animation: rise 0.9s var(--ease) both;
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
 }
-.hero__copy > :nth-child(2) { animation-delay: 0.08s; }
-.hero__copy > :nth-child(3) { animation-delay: 0.16s; }
-.hero__copy > :nth-child(4) { animation-delay: 0.24s; }
-.hero__shot { animation-delay: 0.3s; }
 
 /* Desktop: rows line up across the three cards (name, price, description, list, button). */
 @media (min-width: 1024px) {
@@ -1152,11 +1132,16 @@ main > .section--tint {
   :root {
     --header-h: 56px;
   }
+  html.js [data-reveal] {
+    transform: translate3d(0, 16px, 0);
+    filter: none;
+  }
   .logo {
     letter-spacing: 0.08em;
   }
   .nav a {
-    font-size: 0.85rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
   }
   .btn-row .btn {
     flex: 1 1 100%;
@@ -1176,7 +1161,8 @@ main > .section--tint {
     gap: 0.7rem;
   }
   .nav a {
-    font-size: 0.82rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -1193,7 +1179,8 @@ main > .section--tint {
     gap: 0.6rem;
   }
   .nav a {
-    font-size: 0.8rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
   }
 }
 
@@ -1209,6 +1196,12 @@ main > .section--tint {
   }
   html {
     scroll-behavior: auto;
+  }
+  [data-reveal],
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
   html.js .hero__bg {
     opacity: 1 !important;
