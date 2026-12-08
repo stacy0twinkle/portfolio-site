@@ -921,6 +921,11 @@ main > .section.contact {
   width: 62cqi;
   height: auto;
 }
+/* The Velor bun turns slowly while the card is hovered. */
+@keyframes bun-spin {
+  from { transform: scale(1.06) rotate(0deg); }
+  to { transform: scale(1.06) rotate(360deg); }
+}
 /* Sylva: the name in an old copperplate script on deep green velvet. */
 .style-card__media--green {
   --c-bg: #15301f;
@@ -993,6 +998,8 @@ main > .section.contact {
   width: 48%;
   height: 100%;
   mix-blend-mode: multiply;
+  object-position: 50% 50%;
+  transition: transform 0.8s var(--ease), object-position 0.8s var(--ease);
 }
 .style-card__media--warm .concept__title {
   left: 6cqi;
@@ -1018,6 +1025,12 @@ main > .section.contact {
   font-size: 54cqi;
   transform: translate(25cqi, -50%) scale(0.9, 1.34);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* The burgundy cup photo waits hidden under the burgundy and fades in on hover. */
+.style-card__media--bella .concept__bg {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
 }
 /* Liener: a light, sunlit table with a thin Didone name and a quiet line under it. */
 .style-card__media--sunlit { --c-ink: #fffaf0; --s1: #f2ece2; --s2: #e9c2a4; --s3: #9a5a2c; }
@@ -1120,8 +1133,19 @@ main > .section.contact {
   .style-card:hover .concept__photo {
     transform: scale(1.06);
   }
+  /* Sola: the photo slides so the whole mug comes into view. */
+  .style-card:hover .style-card__media--warm .concept__photo {
+    object-position: 14% 50%;
+  }
+  .style-card:hover .style-card__media--espresso .concept__photo {
+    animation: bun-spin 6s linear infinite;
+  }
   .style-card:hover .style-card__media--bella .concept__title {
-    transform: translate(25cqi, -50%) scale(0.954, 1.42);
+    transform: translate(18cqi, -50%) scale(0.6, 0.89);
+  }
+  .style-card:hover .style-card__media--bella .concept__bg {
+    opacity: 1;
+    transform: scale(1);
   }
   .style-card:hover .style-card__media {
     box-shadow: 0 18px 40px -24px rgba(31, 29, 28, 0.55);
