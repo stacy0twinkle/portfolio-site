@@ -69,6 +69,7 @@ const steps = [
             class={`frame frame--${i + 1}`}
             href={`/work/#${new URL(d.url).hostname.split('.')[0]}`}
             aria-label={`${d.shortName} on the Work page`}
+            draggable="false"
             data-frame
           >
             <span class="frame__bar" aria-hidden="true">{d.url.replace('https://', '')}</span>
@@ -83,6 +84,7 @@ const steps = [
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchpriority={i === 0 ? 'high' : 'auto'}
                 decoding="async"
+                draggable="false"
               />
               <span class="frame__name" aria-hidden="true">{d.shortName}</span>
             </span>

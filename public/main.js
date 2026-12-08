@@ -200,3 +200,52 @@ if (location.hash.length > 1) {
     if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
 }
+
+// Hero screens can be dragged. A drag never counts as a click; a plain click still opens the work.
+(() => {
+  const stage = document.querySelector('[data-hero-stage]');
+  if (!stage) return;
+  let top = 10;
+  stage.querySelectorAll('[data-frame]').forEach((frame) => {
+    let start = null;
+    let moved = false;
+    let mx = 0, my = 0;
+    frame.addEventListener('dragstart', (e) => e.preventDefault());
+    frame.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      // On touch only the address bar grabs, so the page still scrolls under a finger.
+      if (e.pointerType === 'touch' && !e.target.closest('.frame__bar')) return;
+      const s = stage.getBoundingClientRect();
+      const f = frame.getBoundingClientRect();
+      start = {
+        x: e.clientX, y: e.clientY, mx, my,
+        // Stay on the stage: never over the headline, only a little past the other edges.
+        minX: mx + (s.left - f.left), maxX: mx + (s.right - f.right) + f.width * 0.12,
+        minY: my + (s.top - f.top) - f.height * 0.12, maxY: my + (s.bottom - f.bottom) + f.height * 0.12,
+      };
+      moved = false;
+      frame.style.zIndex = String(++top);
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+    });
+    const move = (e) => {
+      if (!start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved) { moved = true; frame.classList.add('is-dragging'); }
+      mx = Math.min(Math.max(start.mx + dx, start.minX), start.maxX);
+      my = Math.min(Math.max(start.my + dy, start.minY), start.maxY);
+      frame.style.setProperty('--mx', mx.toFixed(1) + 'px');
+      frame.style.setProperty('--my', my.toFixed(1) + 'px');
+    };
+    const end = () => {
+      start = null;
+      frame.classList.remove('is-dragging');
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+    };
+    frame.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } });
+  });
+})();
