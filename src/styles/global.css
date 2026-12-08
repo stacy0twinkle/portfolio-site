@@ -1151,6 +1151,34 @@ main > .section.contact {
     box-shadow: 0 18px 40px -24px rgba(31, 29, 28, 0.55);
   }
 }
+/* Touch screens have no hover: the card nearest the middle of the screen plays its effect instead (main.js sets .is-active). */
+.style-card.is-active .concept__photo {
+  transform: scale(1.06);
+}
+.style-card.is-active .style-card__media--warm .concept__photo {
+  object-position: 14% 50%;
+}
+.style-card.is-active .style-card__media--espresso .concept__photo {
+  animation: bun-spin 6s linear infinite;
+}
+.style-card.is-active .style-card__media--bella .concept__title {
+  transform: translate(18cqi, -50%) scale(0.6, 0.89);
+}
+.style-card.is-active .style-card__media--bella .concept__bg {
+  opacity: 1;
+  transform: scale(1);
+}
+/* No blue tap flash, text selection or image callout when a card is touched. */
+.style-card__media {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.style-card__media img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
 .style-card__title {
   margin-top: 0.35rem;
   font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);

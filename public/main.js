@@ -286,3 +286,17 @@
     });
   });
 })();
+
+// Style cards on touch screens: no hover, so the card in the middle of the screen plays its effect.
+(() => {
+  const cards = document.querySelectorAll('.style-card');
+  if (!cards.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) e.target.closest('.style-card').classList.toggle('is-active', e.isIntersecting);
+    },
+    { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+  );
+  cards.forEach((c) => io.observe(c.querySelector('.style-card__media') || c));
+})();
