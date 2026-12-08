@@ -2,7 +2,18 @@
 import Base from '../layouts/Base.astro';
 import { siteConfig as c } from '../data/siteConfig.js';
 
-const title = `${c.studioName} — ${c.roleLabel}`;
+const title = `${c.studioName} | ${c.roleLabel}`;
+
+// Hero screens: real screenshots of the demo sites, all the same size.
+// Ember & Sue keeps its bread photo. Maison Ardoise is not on the Concepts page, so it opens its own site.
+const shot = (name) => ({ src: `/hero/${name}-800.webp`, srcset: `/hero/${name}-640.webp 640w, /hero/${name}-800.webp 800w` });
+const ember = c.demos.find((d) => d.shortName.startsWith('Ember'));
+const heroScreens = [
+  { name: 'Vespera', bar: 'vespera.voroninastudio.com', href: '/concepts/#vespera', image: { ...shot('vespera'), alt: 'Vespera home screen: wood-fired cooking and natural wines in the West Village' } },
+  { name: 'Ember & Sue', bar: 'ember-and-sue.onrender.com', href: '/concepts/#ember-and-sue', image: ember.image, photo: true },
+  { name: 'Kora Coffee', bar: 'kora-coffee.onrender.com', href: '/concepts/#kora-coffee', image: { ...shot('kora-coffee'), alt: 'Kora Coffee home screen: your everyday ritual, over a latte' } },
+  { name: 'Maison Ardoise', bar: 'stencil-bistro-booking.onrender.com', href: 'https://stencil-bistro-booking.onrender.com/', external: true, image: { ...shot('maison-ardoise'), alt: 'Maison Ardoise home screen: café and bistro in the West Village' } },
+];
 const description =
   'Clean, fast websites for cafés, bakeries and hospitality. Mobile-first menus, launched in as little as 5 days, fully owned by you with no monthly platform fees.';
 
@@ -59,34 +70,36 @@ const steps = [
           Fast mobile menus on a site you fully own. No monthly platform fees.
         </p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/work/">View Work</a>
+          <a class="btn btn--primary" href="/concepts/">View Concepts</a>
           <a class="btn btn--ghost" href="/pricing/">Pricing</a>
         </div>
       </div>
       <div class="hero__stage" data-hero-stage>
-        {c.demos.map((d, i) => (
+        {heroScreens.map((d, i) => (
           <a
             class={`frame frame--${i + 1}`}
-            href={`/work/#${new URL(d.url).hostname.split('.')[0]}`}
-            aria-label={`${d.shortName} on the Work page`}
+            href={d.href}
+            target={d.external ? '_blank' : undefined}
+            rel={d.external ? 'noopener noreferrer' : undefined}
+            aria-label={d.external ? `Open the ${d.name} website` : `${d.name} on the Concepts page`}
             draggable="false"
             data-frame
           >
-            <span class="frame__bar" aria-hidden="true">{d.url.replace('https://', '')}</span>
-            <span class="frame__view">
+            <span class="frame__bar" aria-hidden="true">{d.bar}</span>
+            <span class={d.photo ? 'frame__view frame__view--photo' : 'frame__view'}>
               <img
                 src={d.image.src}
                 srcset={d.image.srcset}
-                sizes="(max-width: 860px) 70vw, 34vw"
+                sizes="(max-width: 860px) 62vw, 28vw"
                 alt={d.image.alt}
-                width="1200"
-                height="900"
+                width="800"
+                height="500"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchpriority={i === 0 ? 'high' : 'auto'}
                 decoding="async"
                 draggable="false"
               />
-              <span class="frame__name" aria-hidden="true">{d.shortName}</span>
+              {d.photo && <span class="frame__name" aria-hidden="true">{d.name}</span>}
             </span>
           </a>
         ))}
@@ -98,7 +111,6 @@ const steps = [
   <section class="section section--tint" id="approach" aria-labelledby="approach-title">
     <div class="container split">
       <div class="split__aside" data-reveal>
-        <p class="eyebrow"><span class="index">01 —</span> The approach</p>
         <h2 id="approach-title" class="section__title">Why Voronina Studio</h2>
       </div>
       <ol class="reasons" data-reveal-stagger>
@@ -119,7 +131,6 @@ const steps = [
   <section class="section" id="process" aria-labelledby="process-title">
     <div class="container">
       <div class="section__head" data-reveal>
-        <p class="eyebrow"><span class="index">02 —</span> How it works</p>
         <h2 id="process-title" class="section__title">Four calm steps from first email to launch.</h2>
       </div>
       <ol class="steps" data-reveal-stagger>

@@ -37,7 +37,7 @@
   if (hero) {
     requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-ready')));
     // Each screen moves its own way: Vespera up and left, Ember right, Kora down.
-    const drift = [[-28, -36], [34, -6], [-10, 40]];
+    const drift = [[-28, -36], [34, -18], [-30, 30], [28, 40]];
     let ticking = false, covered = false;
     const apply = () => {
       ticking = false;
@@ -193,7 +193,7 @@
   cards.forEach((c) => io.observe(c.querySelector('.style-card__media') || c));
 })();
 
-// Links like /work/#kora-coffee: jump again once images and fonts have settled the layout.
+// Links like /concepts/#kora-coffee: jump again once images and fonts have settled the layout.
 if (location.hash.length > 1) {
   window.addEventListener('load', () => {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));

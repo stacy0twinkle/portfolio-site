@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import { siteConfig as c } from '../data/siteConfig.js';
 import { plans } from '../data/pricing.js';
 
-const title = `Work — ${c.studioName}`;
+const title = `Concepts | ${c.studioName}`;
 const description =
-  'Three live demo websites for hospitality, each built for a distinct concept: an evening wine bar, an artisan bakery, and a specialty coffee roastery.';
+  'Three hospitality websites, each built for its own concept: an evening wine bar, an artisan bakery and a specialty coffee roastery.';
 
 // Mood directions. Each card shows a small first-screen preview of an abstract café concept.
 // Photos: Unsplash (free licence), credited in the footer.
@@ -15,7 +15,7 @@ const directions = [
   {
     key: 'espresso',
     cafe: 'Velor',
-    name: 'Cosy Bakery',
+    name: 'Warm Chocolate',
     sub: 'Dark and warm',
     suits: 'A warm, cosy palette of chocolate brown, caramel and cream for bakeries that smell of cinnamon and fresh dough.',
     img: { src: '/work/velor-bun.webp', w: 800, h: 739 },
@@ -32,21 +32,20 @@ const directions = [
   {
     key: 'bella',
     cafe: 'Sylva',
-    name: 'Burgundy Café',
+    name: 'Deep Burgundy',
     sub: 'Deep and romantic',
     suits: 'A rich, romantic palette of deep burgundy, latte and cream for intimate cafés and evening coffee dates.',
     bg: { src: '/work/sylva-cup.webp', w: 1000, h: 750 },
   },
 ];
 ---
-<Base title={title} description={description} path="/work/" contactIndex="03">
+<Base title={title} description={description} path="/concepts/" contactIndex="03">
   <section class="section page-head" aria-labelledby="work-title">
     <div class="container">
       <div class="section__head" data-reveal>
-        <p class="eyebrow"><span class="index">01 —</span> Selected Work</p>
-        <h1 id="work-title" class="page-head__title">Live Demos</h1>
+        <h1 id="work-title" class="page-head__title">Concepts</h1>
         <p class="page-head__lead">
-          Three standalone demo sites, each built for a distinct hospitality concept and a different package.
+          Three websites, each built for its own kind of venue and a different package.
         </p>
       </div>
 
@@ -56,20 +55,19 @@ const directions = [
             <div class={`work-card ${i % 2 ? 'work-card--flip' : ''}`}>
               <div class="work-card__media">
                 <img
-                  src={d.image.src}
-                  srcset={d.image.srcset}
+                  src={`/work/${new URL(d.url).hostname.split('.')[0]}-1200.webp`}
+                  srcset={['640', '800', '1200'].map((w) => `/work/${new URL(d.url).hostname.split('.')[0]}-${w}.webp ${w}w`).join(', ')}
                   sizes="(max-width: 860px) 100vw, 55vw"
-                  alt={d.image.alt}
+                  alt={`${d.shortName} website, home screen`}
                   width="1200"
-                  height="900"
+                  height="750"
                   loading={i === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
               </div>
               <div class="work-card__body">
                 <p class="eyebrow work-card__num">
-                  <span class="index">{String(i + 1).padStart(2, '0')} —</span>
-                  {plans[i] ? `${plans[i].name} plan` : 'Demo'}
+                  {plans[i] ? `${plans[i].name} plan` : 'Concept'}
                 </p>
                 <h2 class="work-card__title">{d.title}</h2>
                 <ul class="tags" aria-label="Features">
@@ -86,13 +84,13 @@ const directions = [
                     href={d.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Open the ${d.shortName} live demo in a new tab`}
+                    aria-label={`Open the ${d.shortName} website in a new tab`}
                   >
-                    Open Live Demo <span aria-hidden="true">↗</span>
+                    Open the Site <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
                   <span class="btn btn--ghost is-disabled" aria-disabled="true">
-                    Live demo coming soon
+                    Website coming soon
                   </span>
                 )}
               </div>
@@ -106,7 +104,6 @@ const directions = [
   <section class="section section--tint" id="styles" aria-labelledby="styles-title">
     <div class="container">
       <div class="section__head" data-reveal>
-        <p class="eyebrow"><span class="index">02 —</span> Style directions</p>
         <h2 id="styles-title" class="section__title">Not sure which style fits your space?</h2>
       </div>
       <ul class="styles" data-reveal-stagger>

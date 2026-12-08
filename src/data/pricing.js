@@ -1,4 +1,4 @@
-// Packages, add-ons and FAQ: shared by the Pricing page and the Work page's plan labels.
+// Packages, add-ons and FAQ: shared by the Pricing page and the Concepts page's plan labels.
 export const plans = [
   {
     name: 'Essential',
@@ -24,10 +24,10 @@ export const plans = [
     desc: 'Direct pre-orders and table requests with pickup payment and zero platform commissions.',
     lead: 'Everything in Essential, plus:',
     features: [
-      'Choice of 1 interactive system: Pickup Pre-Order Catalog OR Table Reservation Request Form',
-      'Pre-order or table booking request form with pay-at-pickup flow',
+      'One of the two, your choice: table booking requests, or pre-orders paid at pickup (coffee beans, merch and more)',
       'Order Online button linked to Toast, Square, or Clover',
-      'Live Google Sheets menu sync with one-tap Sold Out toggle and instant email alerts',
+      'Live Google Sheets menu sync with a one-tap Sold Out toggle',
+      'Every pre-order or table request arrives in your inbox right away',
       'Visual item cards and signature highlights section',
       'Basic local SEO and social share preview setup',
     ],
@@ -42,8 +42,8 @@ export const plans = [
     lead: 'Everything in Signature, plus:',
     features: [
       'Up to 3 custom pages (e.g., Home, Shop/Menu and Catering)',
-      'Light e-commerce store: on-site Stripe and Apple Pay checkout and/or POS ordering link (Toast, Square, Clover)',
-      'Instant Stripe inventory and Sold Out control',
+      'Light e-commerce store: secure Stripe and Apple Pay checkout and/or POS ordering link (Toast, Square, Clover)',
+      'Payments go straight to your own Stripe account. Switch any item off in Stripe to mark it sold out.',
       'Custom catering and event inquiry flow',
       'Bilingual support (2 languages included)',
       'Static editorial menu or live Google Sheets menu, set up on request for your venue',

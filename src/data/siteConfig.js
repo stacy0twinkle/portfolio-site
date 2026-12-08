@@ -21,7 +21,7 @@ export const siteConfig = {
 
   demos: [
     {
-      title: 'Vespera — Dining and Wine Bar',
+      title: 'Vespera, a dining and wine bar',
       shortName: 'Vespera',
       url: 'https://vespera.voroninastudio.com',
       description:
@@ -36,7 +36,7 @@ export const siteConfig = {
       ),
     },
     {
-      title: 'Ember & Sue — Artisan Bakery',
+      title: 'Ember & Sue, an artisan bakery',
       shortName: 'Ember & Sue',
       url: 'https://ember-and-sue.onrender.com',
       description:
@@ -51,7 +51,7 @@ export const siteConfig = {
       ),
     },
     {
-      title: 'Kora Coffee — Roastery and Café',
+      title: 'Kora Coffee, a roastery and café',
       shortName: 'Kora Coffee',
       url: 'https://kora-coffee.onrender.com',
       description:
