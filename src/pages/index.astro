@@ -27,38 +27,31 @@ const pillars = [
 const steps = [
   {
     n: '01',
-    title: 'Reserve & Deposit',
+    title: 'Reserve your slot',
     text: 'Choose your package and submit a 50% deposit to lock in your project slot.',
   },
   {
     n: '02',
-    title: 'Content Checklist',
+    title: 'Send your content',
     text: 'Send your menu, prices, photos, and hours using our simple discovery guide.',
   },
   {
     n: '03',
-    title: 'Build & Refine',
+    title: 'Design and refine',
     text: 'We design and build your staging site in 5–14 business days, depending on package, including 2 consolidated rounds of revisions.',
   },
   {
     n: '04',
-    title: 'Launch & Ownership',
+    title: 'Go live on your domain',
     text: 'Approve the staging preview, complete the remaining 50% balance, and go live on your own domain.',
   },
 ];
 ---
 <Base title={title} description={description} path="/" contactIndex="03">
-  <!-- Hero -->
+  <!-- Hero: the headline beside the three demo sites, stacked like screens on a desk -->
   <section class="hero" aria-labelledby="hero-title" data-hero>
-    <div class="hero__bg" aria-hidden="true" data-matrix>
-      <div class="matrix__grid"></div>
-      <canvas class="matrix__canvas" data-matrix-canvas></canvas>
-      <div class="matrix__glow" data-matrix-glow></div>
-      <div class="matrix__vignette"></div>
-    </div>
-    <div class="container hero__inner" data-hero-content>
-      <div class="hero__copy" data-reveal-stagger>
-        <p class="eyebrow">Web design for cafés, bakeries &amp; restaurants</p>
+    <div class="container hero__inner">
+      <div class="hero__copy" data-hero-content data-reveal-stagger>
         <h1 id="hero-title" class="hero__title">
           Websites for independent cafés and restaurants, launched in as little as 5&nbsp;days.
         </h1>
@@ -69,6 +62,34 @@ const steps = [
           <a class="btn btn--primary" href="/work/">View Work</a>
           <a class="btn btn--ghost" href="/pricing/">Pricing</a>
         </div>
+      </div>
+      <div class="hero__stage" data-hero-stage>
+        {c.demos.map((d, i) => (
+          <a
+            class={`frame frame--${i + 1}`}
+            href={d.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open the ${d.shortName} demo site`}
+            data-frame
+          >
+            <span class="frame__bar" aria-hidden="true">{d.url.replace('https://', '')}</span>
+            <span class="frame__view">
+              <img
+                src={d.image.src}
+                srcset={d.image.srcset}
+                sizes="(max-width: 860px) 70vw, 34vw"
+                alt={d.image.alt}
+                width="1200"
+                height="900"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+              <span class="frame__name" aria-hidden="true">{d.shortName}</span>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

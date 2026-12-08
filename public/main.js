@@ -30,148 +30,40 @@
   const heroItems = document.querySelectorAll('[data-hero] [data-reveal]');
   setTimeout(() => heroItems.forEach((el) => el.classList.add('is-visible')), reduce ? 0 : 200);
 
-  // ---------- Hero: micro-cell matrix (canvas) + cursor light + scroll depth ----------
+  // ---------- Hero: the three demo screens settle in once, then drift apart as the page scrolls ----------
   const hero = document.querySelector('[data-hero]');
-  const canvas = document.querySelector('[data-matrix-canvas]');
-  const bg = document.querySelector('[data-matrix]');
   const content = document.querySelector('[data-hero-content]');
-  if (hero && canvas && bg && canvas.getContext) {
-    const ctx = canvas.getContext('2d', { alpha: true });
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const small = window.matchMedia('(max-width: 640px)').matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
-    const frameMs = finePointer ? 0 : 1000 / 30;     // touch devices: 30 fps is plenty, saves battery
-    let cell = 28, cols = 0, rows = 0, w = 0, h = 0;
-    let spark = new Float32Array(0);                 // random flicker energy per cell
-    let heroRect = hero.getBoundingClientRect();
-    let px = -9999, py = -9999, gx = -9999, gy = -9999; // pointer target / smoothed glow
-    let pointerIn = false;
-    let covered = false, pageHidden = false;
-    let raf = 0, last = 0, t0 = performance.now();
-
-    const resize = () => {
-      cell = parseFloat(getComputedStyle(hero).getPropertyValue('--cell')) || 28;
-      w = hero.clientWidth; h = hero.clientHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.ceil(w / cell); rows = Math.ceil(h / cell);
-      spark = new Float32Array(cols * rows);
-      heroRect = hero.getBoundingClientRect();
-    };
-
-    const draw = (now) => {
-      const t = (now - t0) / 1000;
-      ctx.clearRect(0, 0, w, h);
-      // decay + spawn a few random sparks
-      const n = cols * rows;
-      for (let i = 0; i < n; i++) spark[i] *= 0.955;
-      const spawn = reduce ? 0 : Math.max(1, Math.round(n * 0.0016));
-      for (let k = 0; k < spawn; k++) spark[(Math.random() * n) | 0] = 0.35 + Math.random() * 0.45;
-
-      const R = cell * 6;                            // cursor influence radius
-      const pcx = gx, pcy = gy;
-      // autonomous wave centre for touch screens (slow Lissajous drift)
-      const wx = w * (0.62 + 0.25 * Math.sin(t * 0.21));
-      const wy = h * (0.5 + 0.3 * Math.cos(t * 0.17));
-      const useWave = !finePointer && !reduce;
-      const inset = 2.5, size = cell - inset * 2;
-
-      ctx.fillStyle = '#8C8A86';
-      for (let r = 0; r < rows; r++) {
-        const cy = r * cell + cell / 2;
-        for (let c = 0; c < cols; c++) {
-          const cx = c * cell + cell / 2;
-          let a = spark[r * cols + c] * 0.55;
-          if (pointerIn) {
-            const d = Math.hypot(cx - pcx, cy - pcy);
-            if (d < R) { const f = 1 - d / R; a += f * f * 0.42; }
-          }
-          if (useWave) {
-            const d = Math.hypot(cx - wx, cy - wy);
-            const v = Math.sin(d / (cell * 2.2) - t * 1.6);
-            if (v > 0.45) a += (v - 0.45) * 0.75 * Math.max(0, 1 - d / (Math.max(w, h) * 1.1));
-          }
-          if (a > 0.015) {
-            ctx.globalAlpha = Math.min(a, 0.7);
-            ctx.fillRect(c * cell + inset, r * cell + inset, size, size);
-          }
-        }
-      }
-      // the "live" square under the cursor: a crisp outline
-      if (pointerIn) {
-        const c = Math.floor(pcx / cell), r = Math.floor(pcy / cell);
-        ctx.globalAlpha = 0.9;
-        ctx.strokeStyle = '#5E5B57';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(c * cell + 0.5, r * cell + 0.5, cell - 1, cell - 1);
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    const loop = (now) => {
-      raf = 0;
-      if (covered || pageHidden) return;
-      raf = requestAnimationFrame(loop);
-      if (frameMs && now - last < frameMs) return;
-      last = now;
-      gx += (px - gx) * 0.18; gy += (py - gy) * 0.18;
-      bg.style.setProperty('--x', gx.toFixed(1) + 'px');
-      bg.style.setProperty('--y', gy.toFixed(1) + 'px');
-      draw(now);
-    };
-    const start = () => { if (!raf && !reduce && !covered && !pageHidden) raf = requestAnimationFrame(loop); };
-
-    resize();
-    if (reduce) {
-      // Static: a sparse, fixed constellation of lit cells — no motion.
-      for (let i = 0; i < spark.length; i++) if (Math.random() < 0.012) spark[i] = 0.5;
-      draw(performance.now());
-    } else {
-      start();
-    }
-    requestAnimationFrame(() => hero.classList.add('is-ready'));
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { resize(); if (reduce) draw(performance.now()); }, 150);
-    }, { passive: true });
-
-    if (finePointer && !reduce) {
-      hero.addEventListener('pointermove', (e) => {
-        px = e.clientX - heroRect.left; py = e.clientY - heroRect.top;
-        if (!pointerIn) { gx = px; gy = py; pointerIn = true; hero.classList.add('is-pointer'); }
-      }, { passive: true });
-      hero.addEventListener('pointerleave', () => { pointerIn = false; hero.classList.remove('is-pointer'); });
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      pageHidden = document.visibilityState === 'hidden';
-      if (!pageHidden) start();
-    });
-
-    // Scroll depth: hero content gently shrinks and dissolves while the next section slides over it.
-    let depthTicking = false;
-    const applyDepth = () => {
-      depthTicking = false;
+  const frames = [...document.querySelectorAll('[data-frame]')];
+  if (hero) {
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-ready')));
+    // Each screen moves its own way: Vespera up and left, Ember right, Kora down.
+    const drift = [[-28, -36], [34, -6], [-10, 40]];
+    let ticking = false, covered = false;
+    const apply = () => {
+      ticking = false;
       const hH = hero.offsetHeight || 1;
       const p = Math.min(Math.max(window.scrollY / hH, 0), 1);
-      heroRect = hero.getBoundingClientRect();
       const nowCovered = p >= 0.999;
       if (nowCovered !== covered) {
         covered = nowCovered;
         hero.style.visibility = covered ? 'hidden' : '';
-        if (!covered) start();
       }
-      if (reduce || !content) return;
-      content.style.transform = p > 0 ? `translate3d(0, ${(-p * 48).toFixed(1)}px, 0) scale(${(1 - p * 0.08).toFixed(4)})` : '';
-      content.style.opacity = p > 0 ? String(Math.max(0, 1 - p * 1.25).toFixed(3)) : '';
-      bg.style.opacity = p > 0 ? String((1 - p * 0.7).toFixed(3)) : '';
+      if (reduce) return;
+      hero.classList.toggle('is-scrolling', p > 0);
+      frames.forEach((f, i) => {
+        const [dx, dy] = drift[i] || [0, 0];
+        f.style.setProperty('--dx', (dx * p * 2).toFixed(1) + 'px');
+        f.style.setProperty('--dy', (dy * p * 2).toFixed(1) + 'px');
+      });
+      if (content) {
+        content.style.transform = p > 0 ? `translate3d(0, ${(-p * 48).toFixed(1)}px, 0)` : '';
+        content.style.opacity = p > 0 ? String(Math.max(0, 1 - p * 1.25).toFixed(3)) : '';
+      }
     };
     window.addEventListener('scroll', () => {
-      if (!depthTicking) { depthTicking = true; requestAnimationFrame(applyDepth); }
+      if (!ticking) { ticking = true; requestAnimationFrame(apply); }
     }, { passive: true });
-    applyDepth();
+    apply();
   }
 
   // Header hairline after a little scroll (rAF-throttled, passive).

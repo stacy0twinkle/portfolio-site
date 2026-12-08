@@ -21,7 +21,7 @@ export const siteConfig = {
 
   demos: [
     {
-      title: 'Vespera — Dining & Wine Bar',
+      title: 'Vespera — Dining and Wine Bar',
       shortName: 'Vespera',
       url: 'https://vespera.voroninastudio.com',
       description:
@@ -40,7 +40,7 @@ export const siteConfig = {
       shortName: 'Ember & Sue',
       url: 'https://ember-and-sue.onrender.com',
       description:
-        'Warm storefront with live sold-out & menu updates managed straight from a phone via Google Sheets, plus streamlined pre-orders.',
+        'Warm storefront with live sold-out and menu updates managed straight from a phone via Google Sheets, plus streamlined pre-orders.',
       ownerBenefit:
         'The baker edits one spreadsheet on the way to the oven. The website updates itself, and pre-orders land in the same sheet.',
       tags: ['Astro Static', 'Mobile-First', 'Google Sheets Sync'],
@@ -51,7 +51,7 @@ export const siteConfig = {
       ),
     },
     {
-      title: 'Kora Coffee — Roastery & Café',
+      title: 'Kora Coffee — Roastery and Café',
       shortName: 'Kora Coffee',
       url: 'https://kora-coffee.onrender.com',
       description:
