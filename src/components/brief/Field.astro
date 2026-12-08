@@ -1,0 +1,87 @@
+---
+// One question in a client brief: text, email, url, textarea, radio or checkbox group.
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'url' | 'textarea' | 'radio' | 'checkbox';
+  hint?: string;
+  required?: boolean;
+  options?: string[];
+  placeholder?: string;
+  rows?: number;
+  autocomplete?: string;
+  /** Start hidden; brief.js shows it when its trigger answer is picked. */
+  hidden?: boolean;
+  id?: string;
+}
+const {
+  name,
+  label,
+  type = 'text',
+  hint,
+  required = false,
+  options = [],
+  placeholder,
+  rows = 4,
+  autocomplete = 'off',
+  hidden = false,
+} = Astro.props;
+const id = Astro.props.id ?? `f-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const isGroup = type === 'radio' || type === 'checkbox';
+---
+{isGroup ? (
+  <fieldset class="field field--group" id={id} hidden={hidden} data-required-group={type === 'checkbox' && required ? '' : undefined}>
+    <legend class="field__label">
+      {label}{required ? <span class="field__req" aria-hidden="true"> *</span> : <span class="field__opt"> (optional)</span>}
+    </legend>
+    {hint && <p class="field__hint" id={hintId}>{hint}</p>}
+    <div class="field__choices">
+      {options.map((o, i) => (
+        <label class="choice">
+          <input
+            type={type}
+            name={name}
+            value={o}
+            required={type === 'radio' && required}
+            aria-describedby={i === 0 ? hintId : undefined}
+          />
+          <span>{o}</span>
+        </label>
+      ))}
+    </div>
+    <p class="field__error" aria-live="polite"></p>
+  </fieldset>
+) : (
+  <div class="field" id={`${id}-wrap`} hidden={hidden}>
+    <label class="field__label" for={id}>
+      {label}{required ? <span class="field__req" aria-hidden="true"> *</span> : <span class="field__opt"> (optional)</span>}
+    </label>
+    {hint && <p class="field__hint" id={hintId}>{hint}</p>}
+    {type === 'textarea' ? (
+      <textarea
+        class="field__input"
+        id={id}
+        name={name}
+        rows={rows}
+        required={required}
+        placeholder={placeholder}
+        aria-describedby={hintId}
+        autocomplete={autocomplete}
+      />
+    ) : (
+      <input
+        class="field__input"
+        id={id}
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder}
+        aria-describedby={hintId}
+        autocomplete={autocomplete}
+        spellcheck={type === 'email' || type === 'url' ? 'false' : undefined}
+        inputmode={type === 'email' ? 'email' : type === 'url' ? 'url' : undefined}
+      />
+    )}
+  </div>
+)}

@@ -1,0 +1,54 @@
+---
+// Private client brief for Signature with table booking requests. Not linked anywhere.
+import Base from '../layouts/Base.astro';
+import BriefForm from '../components/brief/BriefForm.astro';
+import Field from '../components/brief/Field.astro';
+import { siteConfig as c } from '../data/siteConfig.js';
+---
+<Base title={`Signature brief | ${c.studioName}`} description="Project brief for the Signature package with table bookings." path="/brief-signature-tables/" minimal>
+  <BriefForm plan="Signature: Table Bookings" price="$1,150" days={10} photos="4–6">
+    <h2 class="brief__section">Table bookings</h2>
+    <Field
+      name="Signature dishes or drinks"
+      label="Which 2–4 signature dishes or drinks should we highlight on the homepage?"
+      type="textarea"
+      rows={3}
+      required
+    />
+    <Field
+      name="Reservation days and time slots"
+      label="Days and seating time slots open for reservation requests"
+      type="textarea"
+      required
+      hint="Note any differences on Friday and Saturday evenings."
+      placeholder="Tue–Thu 6pm, 7:30pm, 9pm. Fri–Sat 5:30pm to 10pm every 30 minutes."
+    />
+    <Field
+      name="Advance notice and party size"
+      label="Minimum advance notice and maximum party size for online requests"
+      required
+      placeholder="24 hours ahead, up to 8 guests"
+    />
+    <Field
+      name="Seating and cancellation notes"
+      label="Seating preferences, table holding times or cancellation notes to show in the form"
+      type="textarea"
+      rows={3}
+      placeholder="We hold tables for 15 minutes. Patio seating is weather permitting."
+    />
+    <Field
+      name="Email for reservation alerts"
+      label="Email address for instant reservation alerts"
+      type="email"
+      required
+      autocomplete="email"
+    />
+    <Field
+      name="Google account for Sheets"
+      label="Google account email for the live Google Sheets menu and Sold Out switch"
+      type="email"
+      required
+      hint="We share the menu sheet and an optional booking log with this account."
+    />
+  </BriefForm>
+</Base>

@@ -1,0 +1,9 @@
+---
+// Private client brief for the Essential package. Not linked anywhere; sent to clients after booking.
+import Base from '../layouts/Base.astro';
+import BriefForm from '../components/brief/BriefForm.astro';
+import { siteConfig as c } from '../data/siteConfig.js';
+---
+<Base title={`Essential brief | ${c.studioName}`} description="Project brief for the Essential package." path="/brief-essential/" minimal>
+  <BriefForm plan="Essential" price="$750" days={5} photos="2–4" />
+</Base>

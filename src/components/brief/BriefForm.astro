@@ -1,0 +1,156 @@
+---
+// Shared client brief: the base questions every package asks, then the package's own questions (slot).
+// Sends to Web3Forms from /brief.js. Replace the access key below with the real one before launch.
+import Field from './Field.astro';
+import { siteConfig as c } from '../../data/siteConfig.js';
+
+interface Props {
+  /** Package name as shown to the client, e.g. "Signature: Table Bookings". */
+  plan: string;
+  price: string;
+  days: number;
+  /** How many photos to send for this package, e.g. "2–4". */
+  photos: string;
+}
+const { plan, price, days, photos } = Astro.props;
+const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+---
+<section class="brief" aria-labelledby="brief-title">
+  <div class="brief__inner">
+    <header class="brief__head">
+      <h1 id="brief-title" class="brief__title">{plan} brief</h1>
+      <p class="brief__plan">{price} · {days} business days</p>
+      <p class="brief__lead">
+        Your {days}-business-day build window starts once this brief and the 50% deposit are received.
+        Fields marked * are required.
+      </p>
+    </header>
+
+    <form class="brief__form" action="https://api.web3forms.com/submit" method="POST" novalidate data-brief>
+      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+      <input type="hidden" name="subject" value={`New ${plan} Brief | ${c.studioName}`} />
+      <input type="hidden" name="from_name" value={`${c.studioName} brief`} />
+      <input type="hidden" name="Package" value={`${plan}, ${price}, ${days} business days`} />
+      <!-- Honeypot: people never see or tick this; bots that fill every field do. -->
+      <input type="checkbox" name="botcheck" class="brief__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <h2 class="brief__section">About you</h2>
+      <Field name="name" label="Your name" required autocomplete="name" />
+      <Field
+        name="email"
+        label="Your contact email"
+        type="email"
+        required
+        autocomplete="email"
+        hint="For project updates and replies."
+      />
+
+      <h2 class="brief__section">Your venue</h2>
+      <Field
+        name="Brand name and legal name"
+        label="Public brand name and registered legal name"
+        hint="For example: Kora Coffee, registered as Kora Coffee LLC. The legal name goes in the footer and Privacy Policy."
+        required
+      />
+      <Field
+        name="Visual style"
+        label="Preferred visual style"
+        type="radio"
+        required
+        options={[
+          "Follow the clean editorial look of Voronina Studio's portfolio",
+          'I have specific brand colors or a style',
+        ]}
+      />
+      <Field
+        name="Brand colors or style notes"
+        label="Brand colors or style notes"
+        type="textarea"
+        rows={3}
+        placeholder="Hex codes, fonts, sites you like"
+      />
+
+      <h2 class="brief__section">Photos and menu</h2>
+      <Field
+        name="Logo and photos link"
+        label="Logo and photos link"
+        type="url"
+        placeholder="https://drive.google.com/…"
+        hint={`A Google Drive or Dropbox folder. Send ${photos} original photos, not Instagram screenshots.`}
+      />
+      <Field
+        name="Photo permission"
+        label="If you have no photo folder ready, may we use your existing photos?"
+        type="radio"
+        required
+        options={[
+          'Yes, use photos from our official Instagram or the photos we uploaded to Google Maps',
+          'No, I will send my own photos',
+        ]}
+      />
+      <Field
+        name="Main headline"
+        label="Main headline for the top of the page"
+        placeholder="Sourdough bakery on Smith Street"
+      />
+      <Field
+        name="About note"
+        label="Short About note"
+        type="textarea"
+        rows={3}
+        hint="2–3 sentences about your story, the feel of the place, or what makes it special."
+      />
+      <Field
+        name="Current menu"
+        label="Current menu"
+        required
+        placeholder="Link to a PDF, Google Drive or your current site, or write: Sending by email"
+        hint="Include items, descriptions, current prices and dietary or allergen labels."
+      />
+      <p class="brief__note">
+        Or simply email your menu and original photos to <a href={`mailto:${c.email}`}>{c.email}</a> after submitting.
+      </p>
+
+      <h2 class="brief__section">Contact details</h2>
+      <Field
+        name="Google Maps details accurate"
+        label="Are your address, phone number and opening hours on Google Maps currently accurate?"
+        type="radio"
+        required
+        options={['Yes, use Google Maps', 'No, I have updates']}
+      />
+      <Field
+        name="Updated address, phone or hours"
+        label="Updated address, phone or daily hours"
+        type="textarea"
+        rows={4}
+        hidden
+        id="f-maps-updates"
+        placeholder="Mon–Fri 7am–4pm, Sat–Sun 8am–3pm"
+      />
+      <Field
+        name="Public email and social links"
+        label="Public email address and social links"
+        type="textarea"
+        rows={3}
+        required
+        placeholder="hello@yourcafe.com, Instagram, TikTok, Google Business link"
+      />
+
+      <slot />
+
+      <div class="brief__submit">
+        <button class="btn btn--primary brief__button" type="submit" data-label="Send brief">Send brief</button>
+        <p class="brief__status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="brief__done" hidden tabindex="-1" data-brief-done>
+      <h2 class="brief__title brief__title--done">Brief received.</h2>
+      <p class="brief__lead">
+        Thank you. Your build window starts once the deposit is confirmed.
+        If you have extra files, email them to <a href={`mailto:${c.email}`}>{c.email}</a>.
+      </p>
+    </div>
+  </div>
+</section>

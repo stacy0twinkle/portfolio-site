@@ -1,0 +1,47 @@
+---
+// Private client brief for Signature with pickup pre-orders. Not linked anywhere.
+import Base from '../layouts/Base.astro';
+import BriefForm from '../components/brief/BriefForm.astro';
+import Field from '../components/brief/Field.astro';
+import { siteConfig as c } from '../data/siteConfig.js';
+---
+<Base title={`Signature brief | ${c.studioName}`} description="Project brief for the Signature package with pickup pre-orders." path="/brief-signature-pickup/" minimal>
+  <BriefForm plan="Signature: Pickup Pre-orders" price="$1,150" days={10} photos="4–6">
+    <h2 class="brief__section">Pickup pre-orders</h2>
+    <Field
+      name="Signature items"
+      label="Which 2–4 signature items should we highlight with visual cards?"
+      type="textarea"
+      rows={3}
+      required
+    />
+    <Field
+      name="Pickup days, hours and lead time"
+      label="Pickup days, hours and minimum prep time"
+      type="textarea"
+      required
+      placeholder="Tue–Sun 8am–3pm, 2 hours notice. Whole cakes next day only."
+    />
+    <Field
+      name="Pickup notes"
+      label="Pickup instructions, order limits or payment notes to show in the form"
+      type="textarea"
+      rows={3}
+      placeholder="Collect at the side counter. Pay in store. Up to 12 items per order."
+    />
+    <Field
+      name="Email for order alerts"
+      label="Email address for instant pickup order alerts"
+      type="email"
+      required
+      autocomplete="email"
+    />
+    <Field
+      name="Google account for Sheets"
+      label="Google account email for the live Google Sheets menu and Sold Out switch"
+      type="email"
+      required
+      hint="We share the menu sheet and an optional order log with this account."
+    />
+  </BriefForm>
+</Base>

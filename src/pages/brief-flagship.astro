@@ -1,0 +1,92 @@
+---
+// Private client brief for the Flagship package. Not linked anywhere.
+import Base from '../layouts/Base.astro';
+import BriefForm from '../components/brief/BriefForm.astro';
+import Field from '../components/brief/Field.astro';
+import { siteConfig as c } from '../data/siteConfig.js';
+---
+<Base title={`Flagship brief | ${c.studioName}`} description="Project brief for the Flagship package." path="/brief-flagship/" minimal>
+  <BriefForm plan="Flagship" price="$1,650" days={14} photos="6–10">
+    <h2 class="brief__section">Pages and features</h2>
+    <Field
+      name="Page structure"
+      label="Page structure notes, up to 3 pages"
+      type="textarea"
+      rows={3}
+      placeholder="Home, Menu and Booking, Catering and Events"
+    />
+    <Field
+      name="Signature items"
+      label="Which 2–4 signature items should we highlight with visual cards?"
+      type="textarea"
+      rows={3}
+      required
+    />
+    <Field
+      name="Core flows"
+      label="Which flows do you need?"
+      type="radio"
+      required
+      options={['Table booking requests', 'Pickup pre-orders', 'Both']}
+    />
+    <Field
+      name="Booking and pickup rules"
+      label="Booking and pickup rules"
+      type="textarea"
+      required
+      hint="Days, time slots, minimum advance notice, maximum party or order size, cancellation notes."
+    />
+
+    <h2 class="brief__section">Online checkout</h2>
+    <Field
+      name="Stripe account"
+      label="Do you already have an active Stripe account?"
+      type="radio"
+      required
+      options={['Yes, ready to connect', 'No, I need to set one up']}
+    />
+    <Field
+      name="Items to sell online"
+      label="Items to sell online, your tax rate and refund or cancellation policy"
+      type="textarea"
+      required
+      placeholder="Gift cards, coffee beans, pre-ordered cakes. Sales tax 8.875%. Refunds up to 24 hours before pickup."
+    />
+
+    <h2 class="brief__section">Languages</h2>
+    <Field
+      name="Second language"
+      label="Which second language do you need, if any?"
+      placeholder="Spanish"
+    />
+    <Field
+      name="Translations"
+      label="Translations"
+      type="radio"
+      options={['I will provide translations', 'Please prepare a draft for my review', 'Not needed']}
+    />
+
+    <h2 class="brief__section">Catering and alerts</h2>
+    <Field
+      name="Catering and events details"
+      label="Catering and events requests: minimum guests, lead time and event types"
+      type="textarea"
+      required
+      placeholder="From 15 guests, 5 days ahead. Office lunches, birthdays, private evenings."
+    />
+    <Field
+      name="Emails for requests and orders"
+      label="Email addresses for table requests, pickup orders and catering requests"
+      type="textarea"
+      rows={3}
+      required
+      placeholder="bookings@yourcafe.com for tables, orders@yourcafe.com for pickup and catering"
+    />
+    <Field
+      name="Google account for Sheets"
+      label="Google account email for the live Google Sheets menu and Sold Out switch"
+      type="email"
+      required
+    />
+  </BriefForm>
+</Base>

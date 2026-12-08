@@ -10,8 +10,10 @@ interface Props {
   path: string;
   /** Eyebrow number of the shared contact block; omit to leave the block out. */
   contactIndex?: string;
+  /** Private client pages: logo only in the header, legal strip only in the footer, kept out of search. */
+  minimal?: boolean;
 }
-const { title, description, path, contactIndex } = Astro.props;
+const { title, description, path, contactIndex, minimal = false } = Astro.props;
 
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL('/og-image.jpg?v=2', Astro.site).href;
@@ -29,6 +31,7 @@ const contactHref = contactIndex ? '#contact' : '/#contact';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {minimal && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -61,14 +64,14 @@ const contactHref = contactIndex ? '#contact' : '/#contact';
         <a class="logo" href="/" aria-label={`${c.studioName}, home`}>
           {c.studioName.toUpperCase().split(' ').map((w) => <span class="logo__word">{w}</span>)}
         </a>
-        <nav aria-label="Primary">
+        {!minimal && <nav aria-label="Primary">
           <ul class="nav">
             {nav.map((n) => (
               <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
             ))}
             <li><a href={contactHref}>Contact</a></li>
           </ul>
-        </nav>
+        </nav>}
       </div>
     </header>
 
@@ -77,8 +80,9 @@ const contactHref = contactIndex ? '#contact' : '/#contact';
       {contactIndex && <ContactSection index={contactIndex} />}
     </main>
 
-    <SiteFooter />
+    <SiteFooter minimal={minimal} />
 
     <script src="/main.js" defer is:inline></script>
+    {minimal && <script src="/brief.js" defer is:inline></script>}
   </body>
 </html>

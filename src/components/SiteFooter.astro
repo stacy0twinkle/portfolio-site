@@ -1,6 +1,8 @@
 ---
 import { siteConfig as c } from '../data/siteConfig.js';
 const year = 2026;
+// Private client pages leave out the photo credit line.
+const { minimal = false } = Astro.props as { minimal?: boolean };
 ---
 <footer class="site-footer">
   <div class="container footer__inner">
@@ -8,9 +10,9 @@ const year = 2026;
     <ul class="footer__links">
       <li><a href={`mailto:${c.email}`}>{c.email}</a></li>
       <li><a href="/privacy/">Privacy Policy</a></li>
-      <li>
+      {!minimal && <li>
         Photography from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>
-      </li>
+      </li>}
     </ul>
   </div>
 </footer>
