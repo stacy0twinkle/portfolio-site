@@ -53,6 +53,12 @@ const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
         required
       />
       <Field
+        name="Current website"
+        label="Current website, if you have one"
+        type="url"
+        placeholder="https://yourcafe.com"
+      />
+      <Field
         name="Visual style"
         label="Preferred visual style"
         type="radio"
@@ -101,6 +107,11 @@ const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
         hint="2–3 sentences about your story, the feel of the place, or what makes it special."
       />
       <Field
+        name="Practical highlights"
+        label="Practical highlights to mention on the site"
+        placeholder="Dog-friendly, outdoor seating, parking, walk-ins only, house-roasted coffee"
+      />
+      <Field
         name="Current menu"
         label="Current menu"
         required
@@ -135,6 +146,11 @@ const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
         rows={3}
         required
         placeholder="hello@yourcafe.com, Instagram, TikTok, Google Business link"
+      />
+      <Field
+        name="Delivery and booking links"
+        label="Delivery or external booking links"
+        placeholder="Uber Eats, Deliveroo, DoorDash, OpenTable"
       />
 
       <slot />
