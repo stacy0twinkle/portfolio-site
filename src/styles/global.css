@@ -1012,8 +1012,8 @@ main > .section.contact {
   white-space: nowrap;
   color: var(--c-ink);
 }
-/* Burgundy Sylva: white tulips and a cup on burgundy, the big velvet Sylva script over them. */
-.style-card__media--bella { --c-ink: #f3e9da; --s1: #3a0f14; --s2: #b8946a; --s3: #f1ebe0; }
+/* Burgundy Sylva: the big velvet Sylva script on a plain dark burgundy ground. */
+.style-card__media--bella { --c-bg: #3a0d14; --c-ink: #f3e9da; --s1: #3a0f14; --s2: #b8946a; --s3: #f1ebe0; }
 .style-card__media--bella .concept__title {
   transform: translate(7cqi, calc(-50% - 5cqi)) scale(0.9, 1.34);
 }
