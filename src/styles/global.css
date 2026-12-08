@@ -373,10 +373,6 @@ html.js .hero.is-ready .hero__bg {
   font-size: clamp(2.5rem, 1.4rem + 5vw, 6rem);
   margin-top: 1.25rem;
 }
-.hero__title em {
-  font-style: italic;
-  color: var(--cta-text);
-}
 .hero__lead {
   margin-top: 1.5rem;
   max-width: 34rem;
@@ -1452,3 +1448,6 @@ html.js [data-reveal].is-visible {
     transform: none !important;
   }
 }
+
+/* No double-tap zoom delay on tappable things. */
+a, button, input, select, textarea, label, summary { touch-action: manipulation; }
