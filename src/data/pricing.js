@@ -38,7 +38,7 @@ export const plans = [
     price: '$1,650',
     days: 14,
     popular: false,
-    desc: 'Direct online checkout for coffee beans, baked goods, or merch — plus a dedicated catering inquiry flow.',
+    desc: 'Direct online checkout for coffee beans, baked goods or merch. Includes a catering request form.',
     lead: 'Everything in Signature, plus:',
     features: [
       'Up to 3 custom pages (e.g., Home, Shop/Menu & Catering)',
@@ -46,7 +46,7 @@ export const plans = [
       'Instant Stripe inventory & Sold Out control',
       'Custom catering & event inquiry flow',
       'Bilingual support (2 languages included)',
-      'Flexible menu architecture: static editorial menu or live Google Sheets sync, included on request and tailored to your venue',
+      'Static editorial menu or live Google Sheets menu, set up on request for your venue',
     ],
     cta: 'Start with Flagship',
   },

@@ -27,7 +27,7 @@ export const siteConfig = {
       description:
         'Editorial dark-mode website with smooth scroll storytelling, filterable menu, and instant mobile performance.',
       ownerBenefit:
-        'Guests see the room, the menu and the reservation link within seconds — the site does the selling before they ever call.',
+        'Guests see the room, the menu and the reservation link within seconds. The site sells the evening before they ever call.',
       tags: ['Astro Static', 'Mobile-First', 'Editorial Scroll'],
       image: photo(
         '1572116469696-31de0f17cc34',
@@ -42,7 +42,7 @@ export const siteConfig = {
       description:
         'Warm storefront with live sold-out & menu updates managed straight from a phone via Google Sheets, plus streamlined pre-orders.',
       ownerBenefit:
-        'The baker edits one spreadsheet on the way to the oven — the website updates itself, and pre-orders land in the same sheet.',
+        'The baker edits one spreadsheet on the way to the oven. The website updates itself, and pre-orders land in the same sheet.',
       tags: ['Astro Static', 'Mobile-First', 'Google Sheets Sync'],
       image: photo(
         '1509440159596-0249088772ff',
@@ -57,7 +57,7 @@ export const siteConfig = {
       description:
         'Calm roastery storefront with fresh-roasted bean reservations for in-store pickup, office catering inquiries, and a menu that loads instantly on mobile.',
       ownerBenefit:
-        'Regulars order and pay for their beans online by card before leaving home, so every pickup is already paid for, and catering requests arrive as tidy emails instead of phone tag.',
+        'Regulars order and pay for their beans online before they leave home, so every pickup is already paid for. Catering requests arrive as tidy emails instead of phone tag.',
       tags: ['Astro Static', 'Mobile-First', 'Online Payments'],
       image: {
         // Same photo as the Kora Coffee hero, cropped to 4:3 like the other cards.
