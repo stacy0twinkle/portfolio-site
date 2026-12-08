@@ -192,3 +192,11 @@
   );
   cards.forEach((c) => io.observe(c.querySelector('.style-card__media') || c));
 })();
+
+// Links like /work/#kora-coffee: jump again once images and fonts have settled the layout.
+if (location.hash.length > 1) {
+  window.addEventListener('load', () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+}

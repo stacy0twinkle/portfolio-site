@@ -282,8 +282,9 @@ a {
   background-size: 100% 1px;
 }
 
-section[id] {
-  scroll-margin-top: var(--header-h);
+section[id],
+.work-item[id] {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
 }
 
 /* ---------- Hero: headline beside the three demo sites, stacked like screens on a desk ---------- */

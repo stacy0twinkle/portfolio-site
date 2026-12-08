@@ -30,8 +30,8 @@ export const siteConfig = {
         'Guests see the room, the menu and the reservation link within seconds. The site sells the evening before they ever call.',
       tags: ['Astro Static', 'Mobile-First', 'Editorial Scroll'],
       image: photo(
-        '1572116469696-31de0f17cc34',
-        'Moody wine bar with Edison bulbs glowing over shelves of bottles',
+        '1414235077428-338989a2e8c0',
+        'Plated dish on a dinner table set with wine glasses',
         'Unsplash'
       ),
     },

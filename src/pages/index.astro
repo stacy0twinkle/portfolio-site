@@ -67,10 +67,8 @@ const steps = [
         {c.demos.map((d, i) => (
           <a
             class={`frame frame--${i + 1}`}
-            href={d.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open the ${d.shortName} demo site`}
+            href={`/work/#${new URL(d.url).hostname.split('.')[0]}`}
+            aria-label={`${d.shortName} on the Work page`}
             data-frame
           >
             <span class="frame__bar" aria-hidden="true">{d.url.replace('https://', '')}</span>
