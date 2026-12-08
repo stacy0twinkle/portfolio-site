@@ -1,4 +1,6 @@
 :root {
+  /* The site has one cream palette: phones in dark mode must not recolour it. */
+  color-scheme: only light;
   /* Milky cream ground, charcoal type, dark bordeaux for the italic, buttons and small marks. */
   --bg: #efe3cf;
   --bg-tint: #e5d7bf;
